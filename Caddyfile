@@ -5,6 +5,12 @@
 	# Apple fetches this without an extension and needs JSON.
 	@aasa path /.well-known/apple-app-site-association
 	header @aasa Content-Type application/json
+	# Shared post and password-reset links open the app when installed;
+	# without the app they land on the home page instead of a 404.
+	@applinks path /p/* /reset-password
+	rewrite @applinks /index.html
+	@assetlinks path /.well-known/assetlinks.json
+	header @assetlinks Content-Type application/json
 	# /privacy, /terms and /support resolve to their .html files.
 	try_files {path} {path}.html
 	file_server
