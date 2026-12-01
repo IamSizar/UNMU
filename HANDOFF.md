@@ -5,6 +5,41 @@ context: read this before planning any work here.
 
 ---
 
+## 2026-12-01 (final) — end of day: App Store submission ready except Zaid's items
+
+**Merged today:** #11 `a40a02a` (new App Store account, app.unmu.ios), #13 `dc6fc4f` (UGC moderation, account deletion, review fixes, stock detail redesign, UI fixes), #14 `1267381` (official content scripts, store images), #12 `119fc8d` into `website` (legal pages, AASA, Caddy). Production backend deployed and healthy; migration 0065 applied on staging and production.
+
+**App Store Connect (app "UNMU"):**
+- Build 6 (1.0.0+6) attached to version 1.0.
+- 6 designed 6.9" screenshots with "Powered by Easy Technology Company" (`docs/appstore/marketing/`, built by `docs/appstore/tools/compose_screenshots.py` from the live captures in `docs/appstore/raw/`).
+- English listing, Finance category, free, age rating set, App Privacy published, privacy/support/marketing URLs on unmuapp.com.
+- 8 in-app purchases `com.unmu.access.t1..t4.month/year` ready to submit, each with a review screenshot.
+- Review notes and review contact saved (contact details are in App Store Connect, not here); demo account required.
+
+**Google Play (not uploaded; account left for later):** `docs/appstore/play/` has 6 phone screenshots (1080x2160), a 1024x500 feature graphic and a 512 icon; script `docs/appstore/tools/compose_play.py`. Android package is still `com.easytech.stocks`; no upload keystore yet; Play service account not set on the server.
+
+**Blocked on Zaid, in order:**
+1. App Store Connect > Business: Edit Legal Entity, then EU trader status (DSA).
+2. Accept the Paid Apps agreement; bank and tax forms.
+3. App Review Information > Sign-in: `demo@unmu.app` and its password.
+4. Then submit version 1.0 (build 6).
+
+**Open / decide later:**
+- PR #1 (Sizar, June, conflicting) left open.
+- Expert "sizar" (`ex_34`) has a placeholder bio; kept by Zaid's choice.
+- Analyst Buy/Sell ratings kept on stock detail by Zaid's choice (review risk next to "not investment advice").
+- Stock detail not yet checked in Arabic or in the app's own dark theme.
+- Old TestFlight builds on the old bundle id now fail receipt checks; set `APPLE_BUNDLE_ID` only if they must keep working.
+- Railway CLI warned that config-as-code (`railway.toml`) support ends after 2026-12-01.
+
+**Traps:**
+- Uploads and App Store Connect API calls used Zaid's App Store Connect API key, kept outside the repo. Updating App Review details through the API needs every contact field on each call.
+- Archive iOS unsigned (`CODE_SIGNING_ALLOWED=NO`), then `-exportArchive` with automatic signing; forcing `CODE_SIGN_IDENTITY` breaks the Swift package plugin targets.
+- Local test DB `unmu_pulse_dev` holds the staging schema only; `TestRefreshFailsOnRejectedKey` needs stock rows.
+- The iOS simulator status bar is overridden to 9:41 (`xcrun simctl status_bar <udid> clear` resets it); the Android emulator is in demo mode.
+
+---
+
 ## 2026-12-01 (evening) — merged, build 6, listing, official content
 
 - PRs #11 (`a40a02a`) and #13 (`dc6fc4f`) squash-merged to main; production backend deployed (health 200, `/api/me/blocks` 401). Migration 0065 applied earlier. PR #12 (website) still open; site is live from `website-legal-pages`.
