@@ -5,6 +5,17 @@ context: read this before planning any work here.
 
 ---
 
+## 2026-12-01 (evening) — merged, build 6, listing, official content
+
+- PRs #11 (`a40a02a`) and #13 (`dc6fc4f`) squash-merged to main; production backend deployed (health 200, `/api/me/blocks` 401). Migration 0065 applied earlier. PR #12 (website) still open; site is live from `website-legal-pages`.
+- Build 6 (1.0.0+6: stock detail redesign, UI fixes) uploaded and attached to version 1.0.
+- App Store Connect: 5 screenshots (6.9"), all 8 IAPs READY_TO_SUBMIT with review screenshot, App Privacy published, age rating set, review notes + contact (Zaid) saved, demo account required.
+- Production content: `backend/scripts/official_content_seed.sql` applied (user 9100 "UNMU Official", expert `e_unmu_official`, community `c_unmu_official`, 7 educational posts). Backup taken first. Remove with `official_content_teardown.sql`. Zaid chose this over invented demo people.
+- Still open (Zaid): type demo@unmu.app + password into App Review sign-in; Paid Apps agreement + bank/tax; then submit. Expert "sizar" (`ex_34`, real user) kept as is by Zaid's choice.
+- Trap: App Store Connect review-detail PATCH needs all contact fields on every call.
+
+---
+
 ## 2026-12-01 (afternoon) — App Store review fixes (branch `feat/appstore-ugc-compliance`, on top of `feat/new-appstore-account`)
 
 **Asked for:** check the app against Apple's guidelines and "fix all" before first submission.
