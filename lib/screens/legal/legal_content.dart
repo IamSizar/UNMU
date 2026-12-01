@@ -18,7 +18,7 @@ const String kPrivacyPolicyEn = '''
 **Last updated:** 2026-05-19
 
 UNMU ("we", "us", "our") operates the UNMU mobile application and the
-website at unmu.app (collectively, the "Service"). This Privacy Policy
+website at unmuapp.com (collectively, the "Service"). This Privacy Policy
 explains what information we collect, how we use it, and the choices
 you have.
 
@@ -128,7 +128,7 @@ const String kPrivacyPolicyAr = '''
 
 **آخر تحديث:** 2026-05-19
 
-تشغّل UNMU («نحن») تطبيق UNMU للهواتف الذكية وموقع unmu.app
+تشغّل UNMU («نحن») تطبيق UNMU للهواتف الذكية وموقع unmuapp.com
 (مجتمعَين «الخدمة»). تشرح هذه السياسة البيانات التي نجمعها وكيف
 نستخدمها والخيارات المتاحة لك.
 
@@ -223,7 +223,7 @@ const String kTermsOfServiceEn = '''
 **Last updated:** 2026-05-19
 
 These Terms govern your use of the UNMU mobile application and the
-website at unmu.app (the "Service"). By creating an account or using
+website at unmuapp.com (the "Service"). By creating an account or using
 the Service you agree to these Terms. If you do not agree, do not
 use the Service.
 
@@ -358,7 +358,7 @@ const String kTermsOfServiceAr = '''
 
 **آخر تحديث:** 2026-05-19
 
-تحكم هذه الشروط استخدامك تطبيق UNMU وموقع unmu.app («الخدمة»). بإنشاء
+تحكم هذه الشروط استخدامك تطبيق UNMU وموقع unmuapp.com («الخدمة»). بإنشاء
 حساب أو استخدام الخدمة فإنك توافق على هذه الشروط؛ وإن لم توافق فلا
 تستخدم الخدمة.
 

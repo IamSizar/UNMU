@@ -41,12 +41,12 @@
             </intent-filter>
 
             <!--
-                Android App Links — claim `https://unmu.app/*` and
-                `https://www.unmu.app/*` so a tap in Gmail / WhatsApp /
+                Android App Links — claim `https://unmuapp.com/*` and
+                `https://www.unmuapp.com/*` so a tap in Gmail / WhatsApp /
                 etc. opens UNMU instead of Chrome.
 
                 `android:autoVerify="true"` triggers Android to fetch
-                https://unmu.app/.well-known/assetlinks.json on app
+                https://unmuapp.com/.well-known/assetlinks.json on app
                 install and check our package name + signing-cert
                 fingerprint are listed. If verification passes, the OS
                 opens the app silently — no "open with…" chooser.
@@ -58,8 +58,8 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="unmu.app"/>
-                <data android:scheme="https" android:host="www.unmu.app"/>
+                <data android:scheme="https" android:host="unmuapp.com"/>
+                <data android:scheme="https" android:host="www.unmuapp.com"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

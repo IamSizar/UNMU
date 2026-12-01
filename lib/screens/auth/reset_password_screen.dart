@@ -75,7 +75,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   }
 
   // Accepts either a raw token or a full reset URL pasted from the email
-  // (e.g. https://unmu.app/reset-password?token=abc123). When a URL is
+  // (e.g. https://unmuapp.com/reset-password?token=abc123). When a URL is
   // detected we pull the `token` query param out so the user can just
   // copy the whole link from their inbox.
   String _extractToken(String raw) {

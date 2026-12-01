@@ -917,7 +917,7 @@ func main() {
 		protected.GET("/me/feed", socialHandler.MyFeed)
 
 		// ─────── Single-post fetch (deep-link route resolution) ───────
-		// Used when the app receives a shared `unmu.app/p/:id` URL — the
+		// Used when the app receives a shared `unmuapp.com/p/:id` URL — the
 		// DeepLinkService fetches the post by id, then routes to the
 		// PostViewerScreen. Subject to the same per-post visibility gate
 		// as the expert-profile listing.

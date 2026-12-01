@@ -218,7 +218,7 @@ class _AppEntryState extends State<_AppEntry> {
       if (mounted) setState(() => _splashReady = true);
     });
     // Wire up deep-link routing once the first frame is on screen — at
-    // that point the navigator is mounted, so a cold-start `unmu.app/p/:id`
+    // that point the navigator is mounted, so a cold-start `unmuapp.com/p/:id`
     // URL can push the post viewer on top of the splash / main scaffold.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       DeepLinkService.instance.init();

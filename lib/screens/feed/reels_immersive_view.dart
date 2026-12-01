@@ -1534,7 +1534,7 @@ class _RightRail extends StatelessWidget {
         ? 'reelsImmersive.shareBodyNoTitle'.trParams({'author': author})
         : 'reelsImmersive.shareBodyWithTitle'
             .trParams({'title': title, 'author': author});
-    final url = 'https://unmu.app/p/${post.id}';
+    final url = 'https://unmuapp.com/p/${post.id}';
     // share_plus needs a non-empty box on iPad where the share sheet
     // anchors to a popover — pass the rendered button bounds for that.
     final box = context.findRenderObject() as RenderBox?;

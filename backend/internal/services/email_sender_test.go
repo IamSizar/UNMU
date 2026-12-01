@@ -134,8 +134,8 @@ func TestPublicAppURL(t *testing.T) {
 	defer os.Setenv("APP_PUBLIC_URL", old)
 
 	os.Unsetenv("APP_PUBLIC_URL")
-	if got := PublicAppURL(); got != "https://unmu.app" {
-		t.Errorf("default = %q, want https://unmu.app", got)
+	if got := PublicAppURL(); got != "https://unmuapp.com" {
+		t.Errorf("default = %q, want https://unmuapp.com", got)
 	}
 
 	os.Setenv("APP_PUBLIC_URL", "http://localhost:5173/")
