@@ -52,6 +52,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>UNMU needs access to your camera so you can take a profile picture.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>UNMU does not use your location. This permission is never requested.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>UNMU uses the microphone to record voice messages you send in community chats.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
