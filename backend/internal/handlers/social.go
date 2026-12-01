@@ -732,6 +732,9 @@ func (h *SocialHandler) CreateCommunityPost(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid body"})
 		return
 	}
+	if rejectObjectionable(c, body.Title, body.Body) {
+		return
+	}
 	body.Title = strings.TrimSpace(body.Title)
 	body.Body = strings.TrimSpace(body.Body)
 	body.Ticker = strings.ToUpper(strings.TrimSpace(body.Ticker))
@@ -1087,6 +1090,9 @@ func (h *SocialHandler) CreateExpertPost(c *gin.Context) {
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid body"})
+		return
+	}
+	if rejectObjectionable(c, body.Title, body.Body) {
 		return
 	}
 
@@ -1872,6 +1878,9 @@ func (h *SocialHandler) CreateExpertDraft(c *gin.Context) {
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid body"})
+		return
+	}
+	if rejectObjectionable(c, body.Title, body.Body) {
 		return
 	}
 

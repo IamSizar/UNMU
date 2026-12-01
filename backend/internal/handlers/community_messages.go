@@ -175,6 +175,9 @@ func (h *CommunityMessagesHandler) Send(c *gin.Context) {
 		return
 	}
 	body.Body = strings.TrimSpace(body.Body)
+	if rejectObjectionable(c, body.Body) {
+		return
+	}
 	body.AttachmentURL = strings.TrimSpace(body.AttachmentURL)
 	body.AttachmentType = strings.ToLower(strings.TrimSpace(body.AttachmentType))
 	// Only image attachments are accepted on this endpoint — audio goes

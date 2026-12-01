@@ -174,6 +174,9 @@ func (h *InteractionsHandler) CreateComment(c *gin.Context) {
 		return
 	}
 	body.Body = strings.TrimSpace(body.Body)
+	if rejectObjectionable(c, body.Body) {
+		return
+	}
 	if body.Body == "" {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "comment body required"})
 		return
