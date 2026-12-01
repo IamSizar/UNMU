@@ -1,0 +1,39 @@
+/* =============================================================================
+ * UNMU / أنمو: legal and support pages (privacy, terms, support).
+ * Loaded after styles.css; reuses its tokens, nav, footer and type.
+ * Each page carries both languages; html[lang] decides which block shows.
+ * ========================================================================== */
+html[lang="en"] [data-lang="ar"], html[lang="ar"] [data-lang="en"] { display: none !important; }
+
+.legal-nav { position: sticky; top: 0; background: rgba(247, 246, 242, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
+.legal-nav .brand img { height: 44px; width: auto; display: block; }
+.legal-nav .links { margin-inline-start: auto; }
+
+.legal { padding-block: clamp(48px, 6vw, 88px) var(--pad); }
+.legal-in { max-width: 760px; }
+.legal h1 { font-size: clamp(36px, 4.4vw, 56px); margin-bottom: 14px; }
+.legal .updated { color: var(--ink-3); font-size: 14px; margin-bottom: 36px; }
+.legal .intro { font-size: 18px; line-height: 1.65; color: var(--ink-2); margin-bottom: 40px; }
+.legal h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; margin: 44px 0 14px; }
+.legal p, .legal li { font-size: 16px; line-height: 1.75; color: var(--ink-2); }
+.legal p + p { margin-top: 12px; }
+.legal ul { margin: 10px 0 0; padding-inline-start: 22px; display: grid; gap: 8px; }
+.legal a { color: var(--teal-t); text-decoration: underline; text-underline-offset: 3px; }
+.legal strong { color: var(--ink); font-weight: 600; }
+.legal .note { margin-top: 40px; padding: 20px 22px; border-radius: var(--r-sm); background: var(--teal-w); color: var(--ink); font-size: 15px; line-height: 1.7; }
+:lang(ar) .legal p, :lang(ar) .legal li { line-height: 1.95; }
+:lang(ar) .legal h2 { line-height: 1.45; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+.card { background: var(--card); border-radius: var(--r); padding: 24px; box-shadow: var(--sh-1); border: 1px solid var(--line); }
+.card h2 { margin: 0 0 10px; font-size: 21px; }
+.card p { font-size: 15px; }
+
+.foot-brand img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); }
+
+@media (max-width: 760px) {
+  .legal-nav .links { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .wrap { padding: 0 16px; }
+  .foot-cols { gap: 32px; }
+}
