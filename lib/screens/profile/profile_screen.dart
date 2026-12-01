@@ -389,7 +389,10 @@ class _ProfileHero extends StatelessWidget {
                             //   EXPERT   → "VERIFIED EXPERT" (cyan ✓)
                             //   SCHOLAR  → "VERIFIED SCHOLAR" (gold ✓)
                             //   ADMIN    → "ADMIN" (violet shield)
-                            if (user != null) _RoleBadge(role: user.role),
+                            // Plain members already show the Free/Premium
+                            // tier badge; a second "MEMBER" pill repeated it.
+                            if (user != null && user.role != UserRole.user)
+                              _RoleBadge(role: user.role),
                           ],
                         ),
                       ],

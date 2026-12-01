@@ -723,7 +723,7 @@ class _ZakatResultHero extends StatelessWidget {
                     const Text(
                       '2.5%',
                       style: TextStyle(
-                        color: SocialTokens.gold,
+                        color: SocialTokens.goldDeep, // readable on the light card
                         fontSize: 14,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 0.4,
@@ -812,6 +812,9 @@ class _MoneyInput extends StatelessWidget {
                   ),
                   decoration: InputDecoration(
                     isDense: true,
+                    // Blend into the rounded row instead of the theme's
+                    // square white fill.
+                    filled: false,
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,
@@ -820,7 +823,7 @@ class _MoneyInput extends StatelessWidget {
                       color: palette.textMuted,
                       fontWeight: FontWeight.w700,
                     ),
-                    prefixText: '$prefix ',
+                    prefixText: prefix.length == 1 ? prefix : '$prefix ',
                     prefixStyle: TextStyle(
                       color: palette.textSecondary,
                       fontSize: 16,
