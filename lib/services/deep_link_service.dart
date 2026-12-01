@@ -12,7 +12,7 @@ import '../screens/feed/post_viewer_screen.dart';
 /// Currently understands one route shape:
 ///
 ///     unmu://p/:id
-///     unmu.app/p/:id          (any scheme: https / http / unmu)
+///     unmuapp.com/p/:id          (any scheme: https / http / unmu)
 ///
 /// → opens [PostViewerScreen.forId] which fetches the post and renders
 /// it. New routes get added here as additive `case` blocks in [_route].
@@ -75,8 +75,8 @@ class DeepLinkService {
 
   /// Match a URI's path against known route shapes and navigate.
   ///
-  /// Scheme-agnostic: `unmu://p/123`, `https://unmu.app/p/123`, and
-  /// `http://unmu.app/p/123` all resolve to the same screen. Path-only
+  /// Scheme-agnostic: `unmu://p/123`, `https://unmuapp.com/p/123`, and
+  /// `http://unmuapp.com/p/123` all resolve to the same screen. Path-only
   /// matching means Universal Links (row 3) and a custom scheme (used
   /// for QR / chat-bot links) share this resolver.
   void _route(Uri uri) {

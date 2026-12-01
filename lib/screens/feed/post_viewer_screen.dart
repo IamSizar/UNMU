@@ -28,7 +28,7 @@ import 'package:halalstocks/widgets/platform_adaptive/platform_spinner.dart';
 ///                                        (e.g. tapped a feed row).
 ///   * [PostViewerScreen.forId]        — caller only has an id, e.g. the
 ///                                        DeepLinkService just received
-///                                        `unmu.app/p/123`. The screen
+///                                        `unmuapp.com/p/123`. The screen
 ///                                        fetches the post itself, with
 ///                                        a loading + not-found state.
 ///
@@ -413,7 +413,7 @@ class _PostContent extends StatelessWidget {
         ? 'feedTab.shareBodyNoTitle'.trParams({'author': author})
         : 'feedTab.shareBodyWithTitle'
             .trParams({'title': title, 'author': author});
-    final url = 'https://unmu.app/p/${post.id}';
+    final url = 'https://unmuapp.com/p/${post.id}';
     final box = btnContext.findRenderObject() as RenderBox?;
     unawaited(EventsService.logShare(post.id));
     await Share.share(

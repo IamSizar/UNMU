@@ -36,13 +36,13 @@ func bundleVerifier(url string) *AppleIAPVerifier {
 		sharedSecret: "s",
 		prodURL:      url,
 		sandboxURL:   "http://unused",
-		bundleID:     "com.easytech.stocksanalyzer",
+		bundleID:     "app.unmu.ios",
 		httpClient:   &http.Client{Timeout: 5 * time.Second},
 	}
 }
 
 func TestVerifyReceipt_MatchingBundleAccepted(t *testing.T) {
-	srv := bundleServer(t, "com.easytech.stocksanalyzer")
+	srv := bundleServer(t, "app.unmu.ios")
 	defer srv.Close()
 	if _, err := bundleVerifier(srv.URL).VerifyReceipt(context.Background(), "r", "com.unmu.premium.monthly"); err != nil {
 		t.Fatalf("matching bundle rejected: %v", err)
@@ -68,7 +68,7 @@ func TestVerifyReceipt_MissingBundleRejected(t *testing.T) {
 func TestNewAppleIAPVerifier_BundleFromEnvOrDefault(t *testing.T) {
 	t.Setenv("APPLE_IAP_SHARED_SECRET", "s")
 	t.Setenv("APPLE_BUNDLE_ID", "")
-	if got := NewAppleIAPVerifier().bundleID; got != "com.easytech.stocksanalyzer" {
+	if got := NewAppleIAPVerifier().bundleID; got != "app.unmu.ios" {
 		t.Errorf("default bundle = %q", got)
 	}
 	t.Setenv("APPLE_BUNDLE_ID", " com.example.other ")

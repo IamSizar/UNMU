@@ -529,7 +529,7 @@ func (h *SocialHandler) MyFeed(c *gin.Context) {
 // GetPostByID — GET /api/posts/:id
 //
 // Single-post fetch used by deep-link route resolution (someone tapped a
-// shared "https://unmu.app/p/123" URL). Privacy gates:
+// shared "https://unmuapp.com/p/123" URL). Privacy gates:
 //
 //   * Community posts         → members-only. Non-members + non-admins
 //                               get 403 with a "join to view" hint so
@@ -650,7 +650,7 @@ func (h *SocialHandler) GetPostByID(c *gin.Context) {
 	h.fillLiked(userID, []*models.Post{post})
 
 	// Best-effort engagement log — admin uses this to see how often
-	// shared `unmu.app/p/:id` links actually convert to opens. Userless
+	// shared `unmuapp.com/p/:id` links actually convert to opens. Userless
 	// (deep-link tap before sign-in) is fine; we pass nil userID.
 	if h.events != nil {
 		var uidPtr *int64

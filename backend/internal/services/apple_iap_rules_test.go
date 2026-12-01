@@ -11,7 +11,7 @@ import (
 
 // An empty product id used to match ANY product in the receipt.
 func TestVerifyReceipt_EmptyProductRejected(t *testing.T) {
-	srv := bundleServer(t, "com.easytech.stocksanalyzer")
+	srv := bundleServer(t, "app.unmu.ios")
 	defer srv.Close()
 	if _, err := bundleVerifier(srv.URL).VerifyReceipt(context.Background(), "r", ""); err == nil {
 		t.Fatal("empty product id accepted")
@@ -26,7 +26,7 @@ func sandboxOnlyServers(t *testing.T) (prod, sandbox *httptest.Server) {
 	sandbox = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"status": 0, "environment": "Sandbox",
-			"receipt": map[string]any{"bundle_id": "com.easytech.stocksanalyzer"},
+			"receipt": map[string]any{"bundle_id": "app.unmu.ios"},
 			"latest_receipt_info": []map[string]any{{
 				"transaction_id": "S1", "original_transaction_id": "S1",
 				"product_id": "com.unmu.premium.monthly", "purchase_date_ms": "1729200000000",
@@ -42,7 +42,7 @@ func TestVerifyReceipt_SandboxRejectedWhenDisallowed(t *testing.T) {
 	defer sandbox.Close()
 	v := &AppleIAPVerifier{
 		sharedSecret: "s", prodURL: prod.URL, sandboxURL: sandbox.URL,
-		bundleID: "com.easytech.stocksanalyzer", rejectSandbox: true,
+		bundleID: "app.unmu.ios", rejectSandbox: true,
 		httpClient: &http.Client{Timeout: 5 * time.Second},
 	}
 	if _, err := v.VerifyReceipt(context.Background(), "r", "com.unmu.premium.monthly"); err == nil {

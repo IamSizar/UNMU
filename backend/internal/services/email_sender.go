@@ -35,7 +35,7 @@ import (
 //	SMTP_FROM       (required)  the From: address (must be a verified
 //	                            sender at the provider).
 //	SMTP_FROM_NAME  (optional, default "UNMU")
-//	APP_PUBLIC_URL  (optional, default "https://unmu.app") — used by
+//	APP_PUBLIC_URL  (optional, default "https://unmuapp.com") — used by
 //	                            password-reset emails to build the link.
 type EmailSender struct {
 	host     string
@@ -281,12 +281,12 @@ func (e *EmailSender) SendPasswordReset(to, name, link string) error {
 }
 
 // PublicAppURL returns the canonical https URL for the marketing site /
-// deep-link host. Defaults to "https://unmu.app" if APP_PUBLIC_URL is
+// deep-link host. Defaults to "https://unmuapp.com" if APP_PUBLIC_URL is
 // unset. Used by password-reset emails to build the reset link.
 func PublicAppURL() string {
 	u := strings.TrimSpace(os.Getenv("APP_PUBLIC_URL"))
 	if u == "" {
-		return "https://unmu.app"
+		return "https://unmuapp.com"
 	}
 	return strings.TrimRight(u, "/")
 }
@@ -353,7 +353,7 @@ const verificationHTML = `<!doctype html><html><body style="margin:0;padding:32p
     <div style="font-family:'SF Mono',Menlo,Consolas,monospace;font-size:32px;letter-spacing:10px;font-weight:700;color:#0891b2;text-align:center;background:rgba(8,145,178,0.08);border:1px solid rgba(8,145,178,0.2);padding:20px;border-radius:12px;">%s</div>
     <p style="color:#64748b;font-size:13px;margin:24px 0 0;line-height:1.6;">This code expires in 10 minutes. If you didn't request this, you can safely ignore this email — no account changes have been made.</p>
     <hr style="border:none;border-top:1px solid rgba(255,255,255,0.06);margin:28px 0 16px;">
-    <p style="color:#475569;font-size:11px;margin:0;text-align:center;">UNMU · halal social investing · unmu.app</p>
+    <p style="color:#475569;font-size:11px;margin:0;text-align:center;">UNMU · halal social investing · unmuapp.com</p>
   </div>
 </body></html>`
 
@@ -367,6 +367,6 @@ const passwordResetHTML = `<!doctype html><html><body style="margin:0;padding:32
     <p style="color:#0891b2;font-size:11px;word-break:break-all;font-family:monospace;margin:0;">%s</p>
     <p style="color:#64748b;font-size:13px;margin:24px 0 0;line-height:1.6;">This link expires in 1 hour. If you didn't request this, ignore this email — your password is unchanged.</p>
     <hr style="border:none;border-top:1px solid rgba(255,255,255,0.06);margin:28px 0 16px;">
-    <p style="color:#475569;font-size:11px;margin:0;text-align:center;">UNMU · halal social investing · unmu.app</p>
+    <p style="color:#475569;font-size:11px;margin:0;text-align:center;">UNMU · halal social investing · unmuapp.com</p>
   </div>
 </body></html>`

@@ -768,7 +768,7 @@ class _FeedArticleCardState extends State<_FeedArticleCard> {
         ? 'feedTab.shareBodyNoTitle'.trParams({'author': author})
         : 'feedTab.shareBodyWithTitle'
             .trParams({'title': title, 'author': author});
-    final url = 'https://unmu.app/p/${p.id}';
+    final url = 'https://unmuapp.com/p/${p.id}';
     // share_plus needs a non-empty rectangle on iPad where the share
     // sheet anchors to a popover — pass the rendered button bounds.
     final box = btnContext.findRenderObject() as RenderBox?;

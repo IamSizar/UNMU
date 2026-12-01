@@ -5,6 +5,32 @@ context: read this before planning any work here.
 
 ---
 
+## 2026-12-01 — iOS app moved to new App Store account (branch `feat/new-appstore-account`)
+
+**Asked for:** publish the iOS app on the new App Store account "UNMU FOR SOFTWARE" (team `DXDU5KHAWW`); the old account (team `SBL65MNY44`, bundle `com.easytech.stocksanalyzer`) never submitted for review.
+
+**What changed (code):**
+- New bundle ID `app.unmu.ios`, team `DXDU5KHAWW` in `ios/Runner.xcodeproj/project.pbxproj` (tests target `app.unmu.ios.RunnerTests`).
+- Backend `defaultAppleBundleID` = `app.unmu.ios` (IAP verifier and Apple notifications); `admin_diagnostics.go` expected app ID; tests updated.
+- `well-known/apple-app-site-association` app ID `DXDU5KHAWW.app.unmu.ios` (must be redeployed on unmu.app).
+- Firebase project `unmuapp` got a new iOS app "UNMU (ios)" (`1:589655176369:ios:937c2bf5d404c4daed9e90`); new `GoogleService-Info.plist`, `firebase_options.dart`, Google URL scheme in `Info.plist`.
+
+**What was done outside code:**
+- Apple Developer: App ID `app.unmu.ios` (Push, Sign in with Apple, Associated Domains). Key `5M86A4VJ8V` (APNs sandbox+prod and Sign in with Apple), .p8 in Zaid's Downloads.
+- App Store Connect: app "UNMU" (Apple ID `6841409878`, SKU `unmu-ios`, en-US). 8 products `com.unmu.access.t1..t4.month/year` (non-renewing) with en-US text, US prices and all territories, via the ASC API (key `96FMDCFWPS`). Server Notifications V2 URL (prod + sandbox) = production `/api/webhooks/apple/notifications`.
+
+**Verified:** `go vet ./...`, `go test` services + handlers pass; `flutter analyze` clean.
+
+**Still open:**
+- Zaid: upload APNs key `5M86A4VJ8V` to Firebase Cloud Messaging for UNMU (ios); accept the Paid Apps agreement and add bank/tax in ASC.
+- Each IAP is `MISSING_METADATA` until it gets a review screenshot.
+- Deploy AASA to unmu.app; deploy backend (old TestFlight builds then fail Apple receipt checks unless `APPLE_BUNDLE_ID` is set).
+- Sign in with Apple users from the old team come back as new accounts (Apple user IDs are team-scoped).
+
+**Traps:** the Firebase console needs the Chrome account zaidaqrawi66; the other account has no access to `unmuapp`.
+
+---
+
 ## 2026-11-28 (night) — Subscriptions are App Store / Google Play only (PR #10 → main `8bd24a3`; DEPLOYED to staging and production)
 
 **Deploy (2026-11-28 ~15:45 +03):**

@@ -203,18 +203,18 @@ type DeepLinkCheck struct {
 // admin can confirm Universal Links + App Links are actually wired up
 // without leaving the dashboard.
 //
-// Hard-coded to unmu.app + the values we baked into the entitlements
+// Hard-coded to unmuapp.com + the values we baked into the entitlements
 // and AndroidManifest. If those move, this needs to move with them.
 func (h *AdminDiagnosticsHandler) DeepLinkDiagnostics(c *gin.Context) {
 	// Hard-coded to match what we shipped on the client:
-	//   ios entitlements      → applinks:unmu.app, applinks:www.unmu.app
-	//   android intent-filter → host="unmu.app", host="www.unmu.app"
+	//   ios entitlements      → applinks:unmuapp.com, applinks:www.unmuapp.com
+	//   android intent-filter → host="unmuapp.com", host="www.unmuapp.com"
 	const (
-		expectedAppleAppID    = "SBL65MNY44.com.easytech.stocksanalyzer"
+		expectedAppleAppID    = "DXDU5KHAWW.app.unmu.ios"
 		expectedAndroidPkg    = "com.easytech.stocks"
 		expectedSHA256        = "0F:26:49:F8:2B:FB:0D:2C:C5:25:57:A0:CF:F6:22:20:9D:43:06:8B:40:10:3D:B4:30:F3:36:BA:4D:23:B5:7E"
 	)
-	hosts := []string{"unmu.app", "www.unmu.app"}
+	hosts := []string{"unmuapp.com", "www.unmuapp.com"}
 
 	results := make([]DeepLinkCheck, 0, 2*len(hosts))
 	for _, host := range hosts {
