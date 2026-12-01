@@ -78,9 +78,6 @@ class ToolsScreen extends StatelessWidget {
               childAspectRatio: 0.95,
               children: tools.map((t) => _ToolTile(entry: t)).toList(),
             ),
-            const SizedBox(height: 22),
-            // Coming soon teaser
-            _ComingSoonTile(palette: palette),
           ],
         ),
       ),
@@ -331,85 +328,6 @@ class _ToolTile extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-// ============================================================================
-// Coming soon teaser — placeholder for future tools
-// ============================================================================
-class _ComingSoonTile extends StatelessWidget {
-  final SocialPalette palette;
-  const _ComingSoonTile({required this.palette});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: palette.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: palette.border,
-          style: BorderStyle.solid,
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: const Color(0xFF8B5CF6).withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(
-              Icons.auto_awesome_rounded,
-              color: Color(0xFF8B5CF6),
-              size: 18,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'tools.comingSoon'.tr,
-                  style: TextStyle(
-                    color: palette.textPrimary,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 13.5,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'tools.comingSoonSubtitle'.tr,
-                  style: TextStyle(color: palette.textMuted, fontSize: 11),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: const Color(0xFF8B5CF6).withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              'tools.soon'.tr,
-              style: const TextStyle(
-                color: Color(0xFF8B5CF6),
-                fontWeight: FontWeight.w900,
-                fontSize: 10,
-                letterSpacing: 0.8,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

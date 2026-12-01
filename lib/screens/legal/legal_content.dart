@@ -258,6 +258,12 @@ You agree not to:
 We may remove content or restrict access at our discretion when these
 rules are broken.
 
+**Zero tolerance.** There is no tolerance for objectionable content
+or abusive users. You can report any post, comment, message or user,
+and block any user, from the app. We review reports within 24 hours,
+remove content that breaks these rules, and suspend or ban the
+accounts that posted it.
+
 ## 4. User content & licence
 
 You keep ownership of the content you post. By posting, you grant
@@ -276,10 +282,6 @@ Some features require a paid purchase billed through the Apple App
 Store or Google Play. The store's terms apply to the payment itself;
 we receive only confirmation that a purchase succeeded. Refund
 requests are handled by the store.
-
-Premium subscriptions renew automatically through your store account
-unless you cancel at least 24 hours before the renewal. Manage or
-cancel them from your Apple ID or Google Play subscriptions.
 
 Access to an expert or a paid community is a one-time purchase of
 30 or 365 days. It does not renew by itself; buying again adds the
@@ -392,6 +394,11 @@ const String kTermsOfServiceAr = '''
 ولنا الحق في إزالة المحتوى أو تقييد الوصول وفقًا لتقديرنا عند مخالفة
 هذه القواعد.
 
+**عدم التسامح مطلقًا.** لا تسامح مع المحتوى المسيء أو المستخدمين المسيئين.
+يمكنك الإبلاغ عن أي منشور أو تعليق أو رسالة أو مستخدم، وحظر أي مستخدم، من
+داخل التطبيق. نراجع البلاغات خلال 24 ساعة، ونزيل المحتوى المخالف، ونوقف أو
+نحظر الحسابات التي نشرته.
+
 ## 4. محتوى المستخدم والرخصة
 
 تبقى ملكية المحتوى لك. وبنشره تمنح UNMU ترخيصًا عالميًا غير حصري
@@ -407,9 +414,6 @@ const String kTermsOfServiceAr = '''
 تتطلب بعض الميزات عملية شراء مدفوعة تُحصَّل عبر App Store أو Google
 Play. تنطبق شروط المتجر على الدفع نفسه؛ ونحن نستلم فقط تأكيد نجاح
 الشراء. يتولى المتجر طلبات استرداد المبالغ.
-
-تتجدد اشتراكات Premium تلقائيًا عبر حسابك في المتجر ما لم تُلغِها قبل
-التجديد بـ 24 ساعة. للإدارة أو الإلغاء: اشتراكات Apple ID أو Google Play.
 
 الوصول إلى خبير أو مجتمع مدفوع هو شراء لمرة واحدة لمدة 30 أو 365 يومًا،
 ولا يتجدد تلقائيًا؛ ويضيف الشراء مجددًا المدة الجديدة إلى ما تبقّى لك.
