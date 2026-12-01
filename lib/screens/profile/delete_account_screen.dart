@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../controllers/auth_controller.dart';
 import '../../services/account_service.dart';
+import '../../services/apple_revoke_service.dart';
 import '../../utils/haptic_utils.dart';
 import '../../widgets/auth/auth_widgets.dart';
 import '../../widgets/dismiss_keyboard_on_tap.dart';
@@ -80,6 +81,15 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
       _submitting = true;
       _error = null;
     });
+    final revokeError = await AppleRevokeService.revokeIfLinked();
+    if (!mounted) return;
+    if (revokeError != null) {
+      setState(() {
+        _submitting = false;
+        _error = 'deleteAccount.appleRevokeFailed'.tr;
+      });
+      return;
+    }
     final res = await AccountService.deleteAccount(
       password: _password.text,
       confirm: 'DELETE',

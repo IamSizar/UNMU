@@ -176,6 +176,9 @@ func main() {
 		userRepo, emailVerifyRepo, emailChangeRepo,
 		notificationPrefsRepo, emailSender, auditRepo,
 	)
+	if firebaseAuthHandler != nil {
+		profileHandler.SetFirebaseUserDeleter(firebaseAuthHandler)
+	}
 
 	// Per-expert studio endpoints (Phase 3.1–3.3). The dashboard,
 	// earnings history, and self-serve pricing routes live here. All
