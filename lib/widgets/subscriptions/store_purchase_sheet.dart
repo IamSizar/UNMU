@@ -250,9 +250,15 @@ class _PlanTile extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w700),
+                ?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: selected ? cs.onPrimaryContainer : null,
+                ),
           ),
           selected: selected,
+          // Readable on the selected container (default is primary on
+          // primaryContainer, which hid the plan name).
+          selectedColor: cs.onPrimaryContainer,
         ),
       ),
     );
