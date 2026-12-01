@@ -147,6 +147,7 @@ func main() {
 	// them. Required for App Store + Play Store compliance.
 	reportRepo := repositories.NewReportRepository(database)
 	reportsHandler := handlers.NewReportsHandler(reportRepo, auditRepo)
+	userBlocksHandler := handlers.NewUserBlocksHandler(repositories.NewUserBlockRepository(database))
 
 	// User profile updates (mig 0038–0041). Hosts PATCH /me/profile,
 	// POST /me/change-password, POST /me/change-email/{request,confirm},
@@ -978,6 +979,10 @@ func main() {
 		protected.POST("/me/reports", reportsHandler.Create)
 		protected.GET("/me/reports", reportsHandler.ListMine)
 		protected.GET("/me/reports/reasons", reportsHandler.ListReasons)
+		// User blocks (mig 0065, App Store 1.2).
+		protected.GET("/me/blocks", userBlocksHandler.List)
+		protected.POST("/me/blocks/:userId", userBlocksHandler.Block)
+		protected.DELETE("/me/blocks/:userId", userBlocksHandler.Unblock)
 
 		// User profile updates (mig 0038). Partial update — clients
 		// send only the fields they're changing. Returns the full
