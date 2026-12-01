@@ -18,7 +18,9 @@ import '../../controllers/mute_controller.dart';
 import '../../controllers/realtime_controller.dart';
 import '../../services/community_messages_service.dart' as svc;
 import '../../services/realtime_service.dart';
+import '../../controllers/block_controller.dart';
 import '../../widgets/social/chat_search_bar.dart';
+import '../../widgets/social/moderation_sheet.dart';
 import '../../widgets/social/poll_bubble.dart';
 import '../../widgets/social/poll_creator_sheet.dart';
 import '../../widgets/social/read_receipts_strip.dart';
@@ -648,6 +650,19 @@ class _CommunityChatScreenState extends State<CommunityChatScreen>
               }
             : null,
         currentlyPinned: m.isPinned,
+        // Report + Block on other people's messages (App Store 1.2).
+        onReport: isMe
+            ? null
+            : () {
+                close();
+                ModerationSheet.show(
+                  context,
+                  targetType: 'message',
+                  targetId: m.id.toString(),
+                  authorId: m.authorId,
+                  authorName: m.authorName,
+                );
+              },
       ),
     );
     overlay.insert(entry!);
@@ -1116,7 +1131,6 @@ class _CommunityChatScreenState extends State<CommunityChatScreen>
     final isArabic = Get.find<LanguageController>().isArabic;
     final c = widget.community;
     final accent = SocialTokens.regionColor(c.regionCode);
-    final items = _withDayDividers(_messages);
 
     // Step-21 (mig 0021, item 5.17) — when search is active, replace
     // the regular chat with the search overlay. Tapping a result
@@ -1280,7 +1294,12 @@ class _CommunityChatScreenState extends State<CommunityChatScreen>
           Expanded(
             child: Stack(
               children: [
-                _buildBody(palette, accent, items, isArabic),
+                Obx(() {
+                  // Re-filter when the block list changes.
+                  BlockController.to.blockedIds.toList();
+                  return _buildBody(palette, accent,
+                      _withDayDividers(_messages), isArabic);
+                }),
                 // Pinned-message strip — sticky at the top of the
                 // chat view. Renders the most-recently pinned
                 // message; tap to scroll to it.
@@ -1493,6 +1512,9 @@ class _CommunityChatScreenState extends State<CommunityChatScreen>
   // messages that span day boundaries.
   List<Object> _withDayDividers(List<svc.CommunityMessage> msgs) {
     final out = <Object>[];
+    msgs = msgs
+        .where((m) => !BlockController.to.isBlocked(m.authorId))
+        .toList();
     String? lastBucket;
     final today = _ymd(DateTime.now());
     final yesterday = _ymd(DateTime.now().subtract(const Duration(days: 1)));
@@ -2526,6 +2548,8 @@ class _MessageActionOverlay extends StatefulWidget {
   /// on [currentlyPinned].
   final VoidCallback? onTogglePin;
   final bool currentlyPinned;
+  /// Optional — Report / Block for messages written by someone else.
+  final VoidCallback? onReport;
 
   const _MessageActionOverlay({
     required this.anchor,
@@ -2540,6 +2564,7 @@ class _MessageActionOverlay extends StatefulWidget {
     this.onDelete,
     this.onTogglePin,
     this.currentlyPinned = false,
+    this.onReport,
   });
 
   @override
@@ -2727,6 +2752,23 @@ class _MessageActionOverlayState extends State<_MessageActionOverlay>
                                   : 'chat.action.pin'.tr,
                               palette: widget.palette,
                               onTap: widget.onTogglePin!,
+                            ),
+                          ),
+                        ],
+                        if (widget.onReport != null) ...[
+                          Container(
+                            width: 0.6,
+                            height: 36,
+                            color: widget.palette.border
+                                .withValues(alpha: 0.6),
+                          ),
+                          Expanded(
+                            child: _OverlayActionButton(
+                              icon: Icons.flag_outlined,
+                              label: 'moderation.report'.tr,
+                              palette: widget.palette,
+                              danger: true,
+                              onTap: widget.onReport!,
                             ),
                           ),
                         ],

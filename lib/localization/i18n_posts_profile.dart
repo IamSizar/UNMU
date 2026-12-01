@@ -16,6 +16,16 @@
 library;
 
 const Map<String, String> postsProfileEn = {
+  'moderation.report': 'Report',
+  'moderation.block': 'Block @name',
+  'moderation.thisUser': 'this user',
+  'moderation.blockTitle': 'Block @name?',
+  'moderation.blockBody': 'You will no longer see their posts, comments, reels or messages. You can unblock them later from their profile.',
+  'moderation.blockConfirm': 'Block',
+  'moderation.blocked': 'User blocked.',
+  'moderation.unblock': 'Unblock',
+  'moderation.unblocked': 'User unblocked.',
+  'block.failed': 'Could not update the block. Please try again.',
   // ── Expert profile screen ──
   'expertProfile.subscribe': 'Subscribe',
   'expertProfile.subscribed': 'Subscribed',
@@ -118,6 +128,16 @@ const Map<String, String> postsProfileEn = {
 };
 
 const Map<String, String> postsProfileAr = {
+  'moderation.report': 'إبلاغ',
+  'moderation.block': 'حظر @name',
+  'moderation.thisUser': 'هذا المستخدم',
+  'moderation.blockTitle': 'حظر @name؟',
+  'moderation.blockBody': 'لن ترى منشوراته أو تعليقاته أو مقاطعه أو رسائله بعد الآن. يمكنك إلغاء الحظر لاحقًا من ملفه الشخصي.',
+  'moderation.blockConfirm': 'حظر',
+  'moderation.blocked': 'تم حظر المستخدم.',
+  'moderation.unblock': 'إلغاء الحظر',
+  'moderation.unblocked': 'تم إلغاء حظر المستخدم.',
+  'block.failed': 'تعذّر تحديث الحظر. يُرجى المحاولة مرة أخرى.',
   // ── Expert profile screen ──
   'expertProfile.subscribe': 'اشترك',
   'expertProfile.subscribed': 'مشترك',

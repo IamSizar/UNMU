@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../controllers/auth_controller.dart';
+import '../../controllers/block_controller.dart';
 import '../../controllers/expert_profile_controller.dart';
 import '../../localization/locale_format.dart';
 import '../../controllers/subscription_controller.dart';
@@ -21,6 +22,7 @@ import '../../widgets/social/save_button.dart';
 import '../reels/reel_player_screen.dart';
 import '../../widgets/social/price_indicator.dart';
 import '../../widgets/social/reel_grid_tile.dart';
+import '../../widgets/social/moderation_sheet.dart';
 import '../../widgets/social/report_sheet.dart';
 import '../../widgets/social/sparkline_chart.dart';
 import '../../widgets/social/verified_badge.dart';
@@ -144,6 +146,20 @@ class _ExpertProfileScreenState extends State<ExpertProfileScreen>
     _loadCommunities();
   }
 
+  /// Block, or unblock when already blocked, the expert's user account.
+  Future<void> _toggleBlock(int? userId, String name) async {
+    if (userId == null) return;
+    if (!BlockController.to.isBlocked(userId)) {
+      await ModerationSheet.confirmBlock(context, userId, name);
+      return;
+    }
+    final error = await BlockController.to.unblock(userId);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error ?? 'moderation.unblocked'.tr)),
+    );
+  }
+
   /// One-shot fetch on mount. Backend returns owner-first then by
   /// member count — we render in that order. Empty list = strip
   /// is hidden entirely.
@@ -262,12 +278,16 @@ class _ExpertProfileScreenState extends State<ExpertProfileScreen>
               // Hidden when the user is viewing their own profile (you
               // can't report yourself; the backend would 400 anyway).
               if (Get.find<AuthController>().user?.expertId != widget.expert.id)
-                PopupMenuButton<String>(
+                Obx(() => PopupMenuButton<String>(
                   icon: Icon(
                     Icons.more_vert_rounded,
                     color: palette.textPrimary,
                   ),
                   onSelected: (v) async {
+                    if (v == 'block') {
+                      await _toggleBlock(_profileCtrl.expertUserId, e.name);
+                      return;
+                    }
                     if (v != 'report') return;
                     final ok = await ReportSheet.show(
                       context,
@@ -300,8 +320,23 @@ class _ExpertProfileScreenState extends State<ExpertProfileScreen>
                         ],
                       ),
                     ),
+                    if (_profileCtrl.expertUserId != null)
+                      PopupMenuItem<String>(
+                        value: 'block',
+                        child: Row(
+                          children: [
+                            const Icon(Icons.block,
+                                color: Color(0xFFE65A6E), size: 18),
+                            const SizedBox(width: 10),
+                            Text(BlockController.to
+                                    .isBlocked(_profileCtrl.expertUserId)
+                                ? 'moderation.unblock'.tr
+                                : 'moderation.blockConfirm'.tr),
+                          ],
+                        ),
+                      ),
                   ],
-                ),
+                )),
             ],
           ),
           SliverToBoxAdapter(
@@ -1046,6 +1081,8 @@ class _LivePostCard extends StatelessWidget {
               coverUrl: post.coverUrl,
               title: post.title,
               authorName: post.authorName,
+              postId: post.id,
+              authorId: post.authorId,
             ));
       },
       child: media,

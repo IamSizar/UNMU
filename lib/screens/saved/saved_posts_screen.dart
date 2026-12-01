@@ -388,6 +388,8 @@ class _SavedPostCard extends StatelessWidget {
               coverUrl: post.coverUrl,
               title: post.title,
               authorName: post.authorName,
+              postId: post.id,
+              authorId: post.authorId,
             ));
       },
       child: media,

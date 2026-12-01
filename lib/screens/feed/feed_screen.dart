@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../controllers/auth_controller.dart';
 import '../../controllers/feed_controller.dart';
 import '../../widgets/common/app_network_image.dart';
 import '../../localization/locale_format.dart';
@@ -15,6 +16,7 @@ import '../../widgets/social/comment_button.dart';
 import '../../widgets/social/comments_sheet.dart';
 import '../../widgets/social/like_button.dart';
 import '../../widgets/social/notification_bell.dart';
+import '../../widgets/social/moderation_sheet.dart';
 import '../../widgets/social/report_sheet.dart';
 import '../../widgets/social/save_button.dart';
 import '../../widgets/social/source_badge.dart';
@@ -751,6 +753,22 @@ class _FeedArticleCardState extends State<_FeedArticleCard> {
                 }
               },
             ),
+            if (p.authorId != 0 &&
+                p.authorId != Get.find<AuthController>().user?.id)
+              ListTile(
+                leading: const Icon(Icons.block, color: Colors.red),
+                title: Text(
+                  'moderation.block'.trParams({'name': author}),
+                  style: const TextStyle(color: Colors.red),
+                ),
+                onTap: () async {
+                  Navigator.pop(ctx);
+                  await Future<void>.delayed(const Duration(milliseconds: 80));
+                  if (!sheetCtx.mounted) return;
+                  await ModerationSheet.confirmBlock(
+                      sheetCtx, p.authorId, author);
+                },
+              ),
             const SizedBox(height: 8),
           ],
         ),

@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../controllers/block_controller.dart';
 import '../../localization/locale_format.dart';
+import '../../widgets/social/moderation_sheet.dart';
 import '../../models/expert_post.dart';
 import '../../services/events_service.dart';
 import '../../services/expert_post_service.dart';
@@ -115,6 +117,19 @@ class _PostViewerScreenState extends State<PostViewerScreen> {
             fontWeight: FontWeight.w700,
           ),
         ),
+        actions: [
+          if (_post != null)
+            IconButton(
+              icon: const Icon(Icons.more_horiz_rounded),
+              onPressed: () => ModerationSheet.show(
+                context,
+                targetType: 'post',
+                targetId: _post!.id.toString(),
+                authorId: _post!.authorId == 0 ? null : _post!.authorId,
+                authorName: _post!.authorName,
+              ),
+            ),
+        ],
       ),
       body: _buildBody(palette),
     );
@@ -127,7 +142,10 @@ class _PostViewerScreenState extends State<PostViewerScreen> {
     if (_notFound || _post == null) {
       return _NotFoundState(onRetry: widget.postId == null ? null : _fetch);
     }
-    return _PostContent(post: _post!, palette: palette);
+    // Hide a blocked author's post; the Obx re-checks after a block.
+    return Obx(() => BlockController.to.isBlocked(_post!.authorId)
+        ? _NotFoundState(onRetry: null)
+        : _PostContent(post: _post!, palette: palette));
   }
 }
 
@@ -314,6 +332,8 @@ class _PostContent extends StatelessWidget {
                   coverUrl: post.coverUrl,
                   title: post.title,
                   authorName: post.authorName,
+                  postId: post.id,
+                  authorId: post.authorId,
                   // Reels are short-loop format; long-form videos should
                   // play once and stop so a 30-minute clip doesn't loop
                   // forever in the user's face.

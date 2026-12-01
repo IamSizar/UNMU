@@ -9,6 +9,7 @@ import '../../config/api_config.dart';
 import '../../localization/locale_format.dart';
 import '../../utils/responsive.dart';
 import '../../controllers/auth_controller.dart';
+import '../../controllers/block_controller.dart';
 import '../../controllers/language_controller.dart';
 import '../../controllers/realtime_controller.dart';
 import '../../controllers/subscription_controller.dart';
@@ -18,6 +19,7 @@ import '../../services/realtime_service.dart';
 import 'expert_profile_screen.dart';
 import '../../widgets/social/community_avatar.dart';
 import '../../widgets/social/live_ticker_strip.dart';
+import '../../widgets/social/moderation_sheet.dart';
 import '../../widgets/social/reel_grid_tile.dart';
 import '../../widgets/social/shariah_grade_chip.dart';
 // trading_chart import removed in Sprint-B step 18 — only call site
@@ -1719,6 +1721,14 @@ class _CommunityPostsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Rebuild when the block list changes; hide blocked authors' posts.
+    return Obx(() => _buildList(
+          context,
+          posts.where((p) => !BlockController.to.isBlocked(p.authorId)).toList(),
+        ));
+  }
+
+  Widget _buildList(BuildContext context, List<CommunityPost> posts) {
     final palette = SocialTheme.of(context);
     final Widget child = posts.isEmpty
         ? ListView(
@@ -1910,6 +1920,25 @@ class _PostThread extends StatelessWidget {
                   ),
                 ),
               ),
+              // ── Report / Block on other people's posts (App Store 1.2) ──
+              if (post.authorId != 0 &&
+                  post.authorId != Get.find<AuthController>().user?.id)
+                SizedBox(
+                  height: 28,
+                  width: 28,
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    icon: Icon(Icons.flag_outlined,
+                        size: 18, color: palette.textMuted),
+                    onPressed: () => ModerationSheet.show(
+                      context,
+                      targetType: 'post',
+                      targetId: post.id,
+                      authorId: post.authorId,
+                      authorName: post.author,
+                    ),
+                  ),
+                ),
               // ── Moderation ⋯ menu (author / owner / admin) ──────
               if (canModerate) ...[
                 const SizedBox(width: 2),
