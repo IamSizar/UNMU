@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import '../../widgets/directional_icon.dart';
 import 'package:get/get.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../controllers/app_config_controller.dart';
 import '../../controllers/auth_controller.dart';
@@ -291,18 +292,24 @@ class _LoginScreenState extends State<LoginScreen> {
                           label: 'auth.orContinueWith'.tr,
                         ),
                         const SizedBox(height: 14),
+                        if (Platform.isIOS) ...[
+                          // Apple's own button (HIG / guideline 4.8).
+                          SizedBox(
+                            height: 50,
+                            child: SignInWithAppleButton(
+                              style: Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? SignInWithAppleButtonStyle.white
+                                  : SignInWithAppleButtonStyle.black,
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(14)),
+                              onPressed: authLoading ? () {} : _handleApple,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                        ],
                         Row(
                           children: [
-                            if (Platform.isIOS) ...[
-                              SocialAuthButton(
-                                icon: Icons.apple_rounded,
-                                label: 'Apple',
-                                onPressed: authLoading
-                                    ? null
-                                    : () => _handleApple(),
-                              ),
-                              const SizedBox(width: 10),
-                            ],
                             SocialAuthButton(
                               icon: Icons.g_mobiledata_rounded,
                               label: 'Google',
