@@ -49,7 +49,7 @@ type AppleIAPVerifier struct {
 
 // defaultAppleBundleID is the iOS app's bundle id (ios/Runner.xcodeproj).
 // Override with APPLE_BUNDLE_ID if the app is ever re-published.
-const defaultAppleBundleID = "com.easytech.stocksanalyzer"
+const defaultAppleBundleID = "app.unmu.ios"
 
 // NewAppleIAPVerifier — soft-fails to nil when the shared secret is unset.
 func NewAppleIAPVerifier() *AppleIAPVerifier {

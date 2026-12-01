@@ -59,12 +59,12 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyB2DLGzdZ5fHHCJQu1myoEHeHJPhqp1bUQ',
-    appId: '1:589655176369:ios:6c585d4552406160ed9e90',
+    appId: '1:589655176369:ios:937c2bf5d404c4daed9e90',
     messagingSenderId: '589655176369',
     projectId: 'unmuapp',
     storageBucket: 'unmuapp.firebasestorage.app',
-    iosClientId: '589655176369-j7dqaq9mmunienrsb789tmem48g9p37o.apps.googleusercontent.com',
-    iosBundleId: 'com.easytech.stocksanalyzer',
+    iosClientId: '589655176369-gg1bskmq8liujjcljp1f6d8n39370fmp.apps.googleusercontent.com',
+    iosBundleId: 'app.unmu.ios',
   );
 
 }
