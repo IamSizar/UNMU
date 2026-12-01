@@ -18,6 +18,13 @@ analyzer:
     # from this directory alone, drowning out real issues in the shipped
     # app and making a CI gate on analyze results meaningless.
     - "StockAnalyzer-real-stack/**"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the
