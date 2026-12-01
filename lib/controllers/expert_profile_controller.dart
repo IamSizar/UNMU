@@ -1,3 +1,4 @@
+import 'block_controller.dart';
 import 'dart:async';
 
 import 'package:get/get.dart';
@@ -43,7 +44,20 @@ class ExpertProfileController extends GetxController {
 
   StreamSubscription<RealtimeEvent>? _realtimeSub;
 
-  List<ExpertPost> get posts => _posts;
+  /// Posts by blocked authors are hidden (App Store 1.2). Reading the
+  /// block set here makes any Obx using [posts] rebuild on block/unblock.
+  List<ExpertPost> get posts => _posts
+      .where((p) => !BlockController.to.isBlocked(p.authorId))
+      .toList();
+  /// User id of the expert (author of their posts), or null while unknown.
+  /// Read from the unfiltered list so it survives blocking the expert.
+  int? get expertUserId {
+    for (final p in _posts) {
+      if (p.authorId != 0) return p.authorId;
+    }
+    return null;
+  }
+
   bool get subscribed => _subscribed.value;
   bool get loading => _loading.value;
   bool get fetchedOk => _fetched.value;

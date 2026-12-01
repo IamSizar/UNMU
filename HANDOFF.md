@@ -5,6 +5,32 @@ context: read this before planning any work here.
 
 ---
 
+## 2026-12-01 (afternoon) — App Store review fixes (branch `feat/appstore-ugc-compliance`, on top of `feat/new-appstore-account`)
+
+**Asked for:** check the app against Apple's guidelines and "fix all" before first submission.
+
+**What changed:**
+- UGC (1.2): `user_blocks` table (migration **0065**, up/down/up tested locally) and `GET/POST/DELETE /api/me/blocks[/:userId]`; `BlockController` (loads at sign-in) and `ModerationSheet` (Report + Block) on chat messages, feed/community posts, post detail, comments, reels and expert profiles; blocked authors' content is hidden client-side. Word filter `internal/moderation` (EN + AR) rejects posts, comments, chat with 422 `OBJECTIONABLE_CONTENT`. Terms: zero-tolerance clause, 24h report review.
+- Account deletion (5.1.1(v)): backend deletes the Firebase user; app revokes the Sign in with Apple token first (`lib/services/apple_revoke_service.dart`).
+- 3.1.x: auto-renew paragraph removed from terms; purchase sheet has Restore + Terms + Privacy.
+- Apple's official Sign in with Apple button; "Coming soon" tools tile removed; no invented fallback comments; iPhone only (`TARGETED_DEVICE_FAMILY = 1`).
+- Deep links/share URLs use `unmuapp.com` (earlier branch); `APP_PUBLIC_URL=https://unmuapp.com` set on Railway staging + production.
+- Build 5 (1.0.0+5).
+
+**Verified:** `flutter analyze` clean, `flutter test` 119 pass; `go vet` clean; Go tests pass except `TestRefreshFailsOnRejectedKey`, which needs stock rows (the local DB is schema-only).
+
+**Still open:**
+- Apply migration 0065 to staging and production **before** deploying this backend.
+- PR for this branch; merge order #11 then this.
+- Zaid: Paid Apps agreement + bank/tax; demo account; App Privacy answers; screenshots; submit.
+
+**Traps:**
+- Local test DB `unmu_pulse_dev` was missing; it was rebuilt from the staging **schema only** (`pg_dump --schema-only`). Use `PULSE_TEST_DSN="host=/tmp dbname=unmu_pulse_dev sslmode=disable"`.
+- `posts` getters in feed/saved/expert-profile controllers now return a filtered copy; mutate `_posts`, never `posts`.
+- Reels in `reels_player_screen.dart` and the community reels tab are mock-backed with no author id, so they have no Block.
+
+---
+
 ## 2026-12-01 — iOS app moved to new App Store account (branch `feat/new-appstore-account`)
 
 **Asked for:** publish the iOS app on the new App Store account "UNMU FOR SOFTWARE" (team `DXDU5KHAWW`); the old account (team `SBL65MNY44`, bundle `com.easytech.stocksanalyzer`) never submitted for review.

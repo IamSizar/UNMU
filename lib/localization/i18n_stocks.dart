@@ -17,6 +17,31 @@
 // =============================================================================
 
 const Map<String, String> stocksEn = {
+  'stockDetail.halal': 'Halal',
+  'stockDetail.mixed': 'Mixed',
+  'stockDetail.haram': 'Not halal',
+  'stockDetail.unknown': 'Not screened yet',
+  'stockDetail.checksPassed': 'Passes @n of 3 Shariah checks',
+  'stockDetail.screening': 'Shariah screening',
+  'stockDetail.activity': 'Business activity',
+  'stockDetail.activityPass': 'Core business is permissible',
+  'stockDetail.activityFail': 'Core business is not permissible',
+  'stockDetail.debt': 'Debt to total assets',
+  'stockDetail.income': 'Non-halal income to revenue',
+  'stockDetail.limit': 'Limit @v',
+  'stockDetail.why': 'Why this grade',
+  'stockDetail.purifyTitle': 'Purify your dividends',
+  'stockDetail.purifyBody': '@rate of this company\'s income is not halal. Give that share of your dividends to charity.',
+  'stockDetail.dividend': 'Dividend',
+  'stockDetail.toPurify': 'To give away',
+  'stockDetail.about': 'About',
+  'stockDetail.showMore': 'Show more',
+  'stockDetail.showLess': 'Show less',
+  'stockDetail.addWatchlist': 'Add to watchlist',
+  'stockDetail.inWatchlist': 'In watchlist',
+  'stockDetail.certificate': 'Certificate',
+  'stockDetail.asOf': 'Screened @date',
+  'stockDetail.disclaimer': 'UNMU only shows a halal grade according to Shariah screening criteria. It is not investment advice.',
   // ── Discover ────────────────────────────────────────────────
   'discover.title': 'Discover',
   'discover.searchHint': 'Search stocks',
@@ -245,7 +270,7 @@ const Map<String, String> stocksEn = {
   'indexes.title': 'Indexes',
   'indexes.category.benchmarks': 'Benchmarks',
   'indexes.category.macro': 'Macro',
-  'indexes.category.health': 'Health',
+  'indexes.category.health': 'Market health',
   'indexes.category.global': 'Global',
 
   // ── Index detail ────────────────────────────────────────────
@@ -329,6 +354,31 @@ const Map<String, String> stocksEn = {
 };
 
 const Map<String, String> stocksAr = {
+  'stockDetail.halal': 'حلال',
+  'stockDetail.mixed': 'مختلط',
+  'stockDetail.haram': 'غير حلال',
+  'stockDetail.unknown': 'لم يُفحص بعد',
+  'stockDetail.checksPassed': 'يجتاز @n من 3 معايير شرعية',
+  'stockDetail.screening': 'الفحص الشرعي',
+  'stockDetail.activity': 'النشاط التجاري',
+  'stockDetail.activityPass': 'النشاط الأساسي مباح',
+  'stockDetail.activityFail': 'النشاط الأساسي غير مباح',
+  'stockDetail.debt': 'الدين إلى إجمالي الأصول',
+  'stockDetail.income': 'الدخل غير المتوافق إلى الإيرادات',
+  'stockDetail.limit': 'الحد @v',
+  'stockDetail.why': 'سبب هذه الدرجة',
+  'stockDetail.purifyTitle': 'طهّر أرباحك',
+  'stockDetail.purifyBody': '@rate من دخل هذه الشركة غير حلال. تصدّق بهذه النسبة من أرباحك.',
+  'stockDetail.dividend': 'الأرباح',
+  'stockDetail.toPurify': 'مبلغ التطهير',
+  'stockDetail.about': 'نبذة',
+  'stockDetail.showMore': 'عرض المزيد',
+  'stockDetail.showLess': 'عرض أقل',
+  'stockDetail.addWatchlist': 'أضف إلى المتابعة',
+  'stockDetail.inWatchlist': 'في قائمة المتابعة',
+  'stockDetail.certificate': 'الشهادة',
+  'stockDetail.asOf': 'تاريخ الفحص @date',
+  'stockDetail.disclaimer': 'يعرض أنمو فقط درجةً شرعيةً وفق معايير الفحص الشرعي، وليست نصيحة استثمارية.',
   // ── Discover ────────────────────────────────────────────────
   'discover.title': 'استكشف',
   'discover.searchHint': 'ابحث عن الأسهم',
@@ -553,7 +603,7 @@ const Map<String, String> stocksAr = {
   'indexes.title': 'المؤشرات',
   'indexes.category.benchmarks': 'المعايير',
   'indexes.category.macro': 'الاقتصاد الكلي',
-  'indexes.category.health': 'الصحة',
+  'indexes.category.health': 'صحة السوق',
   'indexes.category.global': 'عالمي',
 
   // ── Index detail ────────────────────────────────────────────

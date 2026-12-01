@@ -13,6 +13,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'firebase_options.dart';
 import 'localization/app_translations.dart';
 
+import 'controllers/block_controller.dart';
 import 'controllers/app_config_controller.dart';
 import 'controllers/auth_controller.dart';
 import 'controllers/chat_presence_controller.dart';
@@ -93,6 +94,7 @@ Future<void> main() async {
   // Register all controllers up-front so any screen can `Get.find<X>()` them.
   // permanent: true keeps them alive for the whole app lifetime — they hold
   // session/preferences data we never want re-bootstrapped on a route change.
+  Get.put(BlockController(), permanent: true);
   Get.put(AuthController(), permanent: true);
   Get.put(ThemeController(), permanent: true);
   Get.put(LanguageController(), permanent: true);

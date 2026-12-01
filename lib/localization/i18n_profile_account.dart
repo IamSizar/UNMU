@@ -156,6 +156,7 @@ const Map<String, String> profileAccountEn = {
       'This will deactivate your account, free your email for re-registration, and anonymize your authored content. There is no undo.',
   'deleteAccount.deletePermanently': 'Delete forever',
   'deleteAccount.deleted': 'Your account has been deleted.',
+  'deleteAccount.appleRevokeFailed': 'Confirm with Apple to delete your account. Please try again.',
 };
 
 const Map<String, String> profileAccountAr = {
@@ -293,4 +294,5 @@ const Map<String, String> profileAccountAr = {
       'سيؤدي هذا إلى تعطيل حسابك وإتاحة بريدك لإعادة التسجيل وإخفاء هوية المحتوى الذي أنشأته. لا يمكن التراجع.',
   'deleteAccount.deletePermanently': 'حذف نهائي',
   'deleteAccount.deleted': 'تم حذف حسابك.',
+  'deleteAccount.appleRevokeFailed': 'أكّد عبر Apple لحذف حسابك. يُرجى المحاولة مرة أخرى.',
 };

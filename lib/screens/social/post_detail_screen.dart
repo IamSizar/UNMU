@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../../controllers/block_controller.dart';
 import '../../models/post_comment.dart';
 import '../../services/post_interaction_service.dart';
+import '../../widgets/social/moderation_sheet.dart';
 import '../../widgets/social/shariah_grade_chip.dart';
 import '../../widgets/social/source_badge.dart';
 import '../../localization/locale_format.dart';
@@ -99,7 +101,10 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     return Scaffold(
       backgroundColor: palette.background,
       // Body extends behind status bar — no AppBar at all.
-      body: Stack(
+      body: Obx(() {
+        // Rebuild when the block list changes (hides blocked comments).
+        BlockController.to.blockedIds.toList();
+        return Stack(
         children: [
           // ── Edge-to-edge scrolling content ──
           ListView(
@@ -216,7 +221,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           ),
                         ),
                       ]
-                    : _comments!.map(
+                    : _comments!
+                        .where((c) => !BlockController.to.isBlocked(c.authorId))
+                        .map(
                         (c) => Padding(
                           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
                           child: _CommentTile(
@@ -227,6 +234,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             timeAgo: _relTime(c.createdAt),
                             body: c.body,
                             likes: 0,
+                            onMore: () => ModerationSheet.show(
+                              context,
+                              targetType: 'comment',
+                              targetId: c.id.toString(),
+                              authorId: c.authorId,
+                              authorName: c.authorName,
+                            ),
                           ),
                         ),
                       )
@@ -265,6 +279,11 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                 ),
                 const SizedBox(width: 8),
                 _GlassIconButton(
+                  icon: Icons.more_horiz_rounded,
+                  onTap: _moreOnPost,
+                ),
+                const SizedBox(width: 8),
+                _GlassIconButton(
                   icon: _saved
                       ? Icons.bookmark_rounded
                       : Icons.bookmark_border_rounded,
@@ -294,37 +313,26 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             ),
           ),
         ],
-      ),
+      );
+      }),
     );
   }
 
+  /// Report / Block for the community post being read.
+  void _moreOnPost() => ModerationSheet.show(
+        context,
+        targetType: 'post',
+        targetId: widget.post.id,
+        authorId: widget.post.authorId == 0 ? null : widget.post.authorId,
+        authorName: widget.post.author,
+      );
+
   static String _relTime(DateTime t) => LocaleFormat.relative(t);
 
-  List<Map<String, Object>> _mockComments() {
-    return [
-      {
-        'author': 'Khaled',
-        'timeAgo': '8m',
-        'body':
-            "Solid analysis — I'm holding too. The dividend coverage is the part most analysts miss.",
-        'likes': 24,
-      },
-      {
-        'author': 'Mariam',
-        'timeAgo': '21m',
-        'body':
-            'Capex is what worries me. If oil prices dip a bit, the payout ratio gets uncomfortable.',
-        'likes': 12,
-      },
-      {
-        'author': 'Bilal',
-        'timeAgo': '1h',
-        'body':
-            'Adding to the position. Risk-reward looks asymmetric to the upside on a 12-month view.',
-        'likes': 7,
-      },
-    ];
-  }
+  // Never show invented comments in a store build (App Store 2.3);
+  // mock-driven entry points simply show no comments.
+  List<Map<String, Object>> _mockComments() => const [];
+
 }
 
 // ============================================================================
@@ -769,6 +777,8 @@ class _CommentTile extends StatelessWidget {
   final String timeAgo;
   final String body;
   final int likes;
+  // Opens Report / Block; null for mock comments.
+  final VoidCallback? onMore;
 
   const _CommentTile({
     required this.palette,
@@ -776,6 +786,7 @@ class _CommentTile extends StatelessWidget {
     required this.timeAgo,
     required this.body,
     required this.likes,
+    this.onMore,
   });
 
   @override
@@ -839,6 +850,15 @@ class _CommentTile extends StatelessWidget {
                         fontSize: 11,
                       ),
                     ),
+                    if (onMore != null) ...[
+                      const Spacer(),
+                      GestureDetector(
+                        onTap: onMore,
+                        behavior: HitTestBehavior.opaque,
+                        child: Icon(Icons.more_horiz_rounded,
+                            size: 18, color: palette.textMuted),
+                      ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 4),

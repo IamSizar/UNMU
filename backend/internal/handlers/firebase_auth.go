@@ -278,3 +278,11 @@ func (h *FirebaseAuthHandler) OAuth(c *gin.Context) {
 		"needsOnboarding": needsOnboarding,
 	})
 }
+
+// DeleteUser removes a Firebase Auth user; used by account deletion.
+func (h *FirebaseAuthHandler) DeleteUser(ctx context.Context, uid string) error {
+	if err := h.authClient.DeleteUser(ctx, uid); err != nil {
+		return fmt.Errorf("firebase delete user: %w", err)
+	}
+	return nil
+}

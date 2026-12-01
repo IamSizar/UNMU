@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/social/moderation_sheet.dart';
 import '../../widgets/video/unmu_video_player.dart';
 
 /// Fullscreen single-video player — opens whenever a reel or video card
@@ -42,6 +43,10 @@ class ReelPlayerScreen extends StatelessWidget {
   /// can reject a truncated transcoded variant and fall back to [mediaUrl].
   final int? expectedDurationSeconds;
 
+  /// Post + author ids, when known: enables Report / Block (App Store 1.2).
+  final int? postId;
+  final int? authorId;
+
   const ReelPlayerScreen({
     super.key,
     required this.mediaUrl,
@@ -51,6 +56,8 @@ class ReelPlayerScreen extends StatelessWidget {
     this.loop = true,
     this.qualityVariants = const {},
     this.expectedDurationSeconds,
+    this.postId,
+    this.authorId,
   });
 
   @override
@@ -72,14 +79,32 @@ class ReelPlayerScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                authorName,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 14,
-                  letterSpacing: 0.2,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      authorName,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 14,
+                        letterSpacing: 0.2,
+                      ),
+                    ),
+                  ),
+                  if (postId != null)
+                    IconButton(
+                      icon: const Icon(Icons.flag_outlined,
+                          color: Colors.white, size: 20),
+                      onPressed: () => ModerationSheet.show(
+                        context,
+                        targetType: 'post',
+                        targetId: postId.toString(),
+                        authorId: authorId == 0 ? null : authorId,
+                        authorName: authorName,
+                      ),
+                    ),
+                ],
               ),
               if (title != null && title!.isNotEmpty) ...[
                 const SizedBox(height: 4),

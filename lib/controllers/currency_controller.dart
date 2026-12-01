@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/api_service.dart';
@@ -97,8 +98,16 @@ class CurrencyController extends GetxController {
     return amount * rate;
   }
 
-  String formatPrice(double amount) {
-    final converted = convert(amount);
-    return '${_selectedCurrency.value.symbol} ${converted.toStringAsFixed(2)}';
+  String formatPrice(double amount) =>
+      formatAmount(_selectedCurrency.value.symbol, convert(amount));
+
+  static final NumberFormat _grouped = NumberFormat('#,##0.00', 'en_US');
+
+  /// Money with thousands separators and Western digits (the app's
+  /// LocaleFormat rule). A one-character symbol such as \$ is written
+  /// directly before the number; longer ones (ر.س) keep a space.
+  static String formatAmount(String symbol, double amount) {
+    final gap = symbol.length == 1 ? '' : ' ';
+    return '$symbol$gap${_grouped.format(amount)}';
   }
 }

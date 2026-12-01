@@ -13,7 +13,9 @@ import 'package:get/get.dart';
 import '../../models/expert_subscription.dart';
 import '../../services/iap_access.dart';
 import '../../services/iap_service.dart';
+import '../../screens/legal/legal_screen.dart';
 import '../platform_adaptive/platform_spinner.dart';
+import 'restore_purchases_button.dart';
 
 class StorePurchaseSheet extends StatefulWidget {
   final String name;
@@ -190,6 +192,8 @@ class _StorePurchaseSheetState extends State<StorePurchaseSheet> {
             ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         textAlign: TextAlign.center,
       ),
+      const SizedBox(height: 4),
+      const _PurchaseLinks(),
     ];
   }
 
@@ -246,9 +250,15 @@ class _PlanTile extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w700),
+                ?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: selected ? cs.onPrimaryContainer : null,
+                ),
           ),
           selected: selected,
+          // Readable on the selected container (default is primary on
+          // primaryContainer, which hid the plan name).
+          selectedColor: cs.onPrimaryContainer,
         ),
       ),
     );
@@ -288,6 +298,37 @@ class _DragHandle extends StatelessWidget {
           borderRadius: BorderRadius.circular(2),
         ),
       ),
+    );
+  }
+}
+
+/// Restore purchases plus Terms and Privacy, shown under the buy button
+/// (App Store guideline 3.1.1 / 3.1.2).
+class _PurchaseLinks extends StatelessWidget {
+  const _PurchaseLinks();
+
+  void _openLegal(BuildContext context, LegalDoc doc) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => LegalScreen(doc: doc)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        const RestorePurchasesButton(),
+        TextButton(
+          onPressed: () => _openLegal(context, LegalDoc.terms),
+          child: Text('legal.termsTitle'.tr),
+        ),
+        TextButton(
+          onPressed: () => _openLegal(context, LegalDoc.privacy),
+          child: Text('legal.privacyTitle'.tr),
+        ),
+      ],
     );
   }
 }

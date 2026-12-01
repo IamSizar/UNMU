@@ -341,6 +341,18 @@ func (r *UserRepository) SoftDelete(userID int64) error {
 	return err
 }
 
+// FirebaseUID returns the Firebase identity linked to the user, or "" when
+// none is linked. Read before SoftDelete (which clears it) so account
+// deletion can also delete the Firebase user.
+func (r *UserRepository) FirebaseUID(userID int64) (string, error) {
+	var uid sql.NullString
+	err := r.db.QueryRow(`SELECT firebase_uid FROM users WHERE id = $1`, userID).Scan(&uid)
+	if err != nil {
+		return "", fmt.Errorf("read firebase uid for user %d: %w", userID, err)
+	}
+	return uid.String, nil
+}
+
 // IsDeleted returns true when the user row has a non-null deleted_at.
 // Cheap one-column read used by the Login + Register handlers to refuse
 // already-tombstoned accounts (and by the auth middleware to invalidate

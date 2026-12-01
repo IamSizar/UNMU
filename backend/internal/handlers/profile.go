@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 	"fmt"
@@ -30,6 +31,19 @@ type ProfileHandler struct {
 	prefs        *repositories.NotificationPrefsRepository
 	emailSender  *services.EmailSender // nullable — soft-fails when SMTP unset
 	audits       *repositories.AuditRepository
+	// firebaseUsers deletes the linked Firebase identity on account
+	// deletion (App Store 5.1.1(v)). Nil when Firebase is not configured.
+	firebaseUsers FirebaseUserDeleter
+}
+
+// FirebaseUserDeleter removes a user from Firebase Auth.
+type FirebaseUserDeleter interface {
+	DeleteUser(ctx context.Context, uid string) error
+}
+
+// SetFirebaseUserDeleter wires Firebase account removal into DeleteAccount.
+func (h *ProfileHandler) SetFirebaseUserDeleter(d FirebaseUserDeleter) {
+	h.firebaseUsers = d
 }
 
 func NewProfileHandler(
@@ -258,7 +272,6 @@ func (h *ProfileHandler) ChangePassword(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
 	_, _ = h.audits.Write(
 		"AUTH_PASSWORD_CHANGED", models.SeverityWarning,
 		&userID, ptrStr(fmt.Sprintf("%d", userID)), ptrStr("user"),
@@ -612,10 +625,18 @@ func (h *ProfileHandler) DeleteAccount(c *gin.Context) {
 		}
 	}
 
+	firebaseUID, err := h.users.FirebaseUID(userID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not delete account."})
+		log.Printf("[delete_account] %v", err)
+		return
+	}
 	if err := h.users.SoftDelete(userID); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
+
+	h.deleteFirebaseUser(c.Request.Context(), userID, firebaseUID)
 
 	_, _ = h.audits.Write(
 		"AUTH_ACCOUNT_DELETED", models.SeverityWarning,
@@ -739,4 +760,16 @@ func memberSince(t time.Time) string {
 		return ""
 	}
 	return t.UTC().Format(time.RFC3339)
+}
+
+// deleteFirebaseUser removes the user's Firebase identity after the local
+// soft delete. A failure is logged, not returned: the UNMU account is
+// already gone and the Firebase UID was unlinked, so it can no longer sign in.
+func (h *ProfileHandler) deleteFirebaseUser(ctx context.Context, userID int64, uid string) {
+	if h.firebaseUsers == nil || uid == "" {
+		return
+	}
+	if err := h.firebaseUsers.DeleteUser(ctx, uid); err != nil {
+		log.Printf("[delete_account] firebase delete for user %d failed: %v", userID, err)
+	}
 }

@@ -1,3 +1,4 @@
+import 'block_controller.dart';
 import 'dart:async';
 
 import 'package:get/get.dart';
@@ -30,7 +31,11 @@ class SavedController extends GetxController {
   StreamSubscription<dynamic>? _authSub;
 
   Set<int> get savedIds => _savedIds;
-  List<ExpertPost> get posts => _posts;
+  /// Posts by blocked authors are hidden (App Store 1.2). Reading the
+  /// block set here makes any Obx using [posts] rebuild on block/unblock.
+  List<ExpertPost> get posts => _posts
+      .where((p) => !BlockController.to.isBlocked(p.authorId))
+      .toList();
   bool get loading => _loading.value;
   bool get fetchedOk => _fetchedOk.value;
 

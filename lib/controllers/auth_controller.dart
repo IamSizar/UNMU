@@ -12,6 +12,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../config/api_config.dart';
 import '../models/user.dart';
+import 'block_controller.dart';
 import '../services/auth_service.dart';
 import '../services/dev_service.dart';
 import '../services/locale_sync_service.dart';
@@ -90,6 +91,9 @@ class AuthController extends GetxController {
     ever<String?>(_token, (t) {
       if (t != null && t.isNotEmpty) {
         PushTokenService.instance.registerWithBackend();
+        BlockController.to.load();
+      } else {
+        BlockController.to.clear();
       }
     });
     _loadSession();

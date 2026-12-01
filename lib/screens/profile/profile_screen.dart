@@ -274,24 +274,7 @@ class _ProfileHero extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // Soft accent corner glow
-          Positioned(
-            right: -50,
-            top: -50,
-            child: Container(
-              width: 180,
-              height: 180,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    accent.withValues(alpha: palette.isDark ? 0.30 : 0.18),
-                    accent.withValues(alpha: 0.0),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          // (A corner glow here was clipped square by the card padding.)
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -389,7 +372,10 @@ class _ProfileHero extends StatelessWidget {
                             //   EXPERT   → "VERIFIED EXPERT" (cyan ✓)
                             //   SCHOLAR  → "VERIFIED SCHOLAR" (gold ✓)
                             //   ADMIN    → "ADMIN" (violet shield)
-                            if (user != null) _RoleBadge(role: user.role),
+                            // Plain members already show the Free/Premium
+                            // tier badge; a second "MEMBER" pill repeated it.
+                            if (user != null && user.role != UserRole.user)
+                              _RoleBadge(role: user.role),
                           ],
                         ),
                       ],

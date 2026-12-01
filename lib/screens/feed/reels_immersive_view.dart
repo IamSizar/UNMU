@@ -18,6 +18,7 @@ import '../../services/post_interaction_service.dart';
 import '../../utils/haptic_utils.dart';
 import '../../widgets/social/animated_like_heart.dart';
 import '../../widgets/social/comments_sheet.dart';
+import '../../widgets/social/moderation_sheet.dart';
 import '../social/expert_profile_screen.dart';
 import '../social/social_tokens.dart';
 import 'package:halalstocks/widgets/platform_adaptive/platform_spinner.dart';
@@ -1611,6 +1612,20 @@ class _RightRail extends StatelessWidget {
           label: 'reelsImmersive.share'.tr,
           color: Colors.white,
           onTap: () => _sharePost(context),
+        ),
+        const SizedBox(height: 14),
+        // ── Report / Block (App Store 1.2) ──
+        _RailButton(
+          icon: Icons.flag_outlined,
+          label: 'moderation.report'.tr,
+          color: Colors.white,
+          onTap: () => ModerationSheet.show(
+            context,
+            targetType: 'post',
+            targetId: post.id.toString(),
+            authorId: post.authorId == 0 ? null : post.authorId,
+            authorName: post.authorName,
+          ),
         ),
       ],
     );

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../controllers/auth_controller.dart';
+import '../../controllers/block_controller.dart';
 import '../../controllers/realtime_controller.dart';
 import '../../localization/locale_format.dart';
 import '../../models/post_comment.dart';
@@ -13,6 +14,7 @@ import '../../services/realtime_service.dart';
 import '../../screens/social/social_tokens.dart';
 import '../../utils/haptic_utils.dart';
 import '../dismiss_keyboard_on_tap.dart';
+import 'moderation_sheet.dart';
 import 'report_sheet.dart';
 import 'package:halalstocks/widgets/platform_adaptive/platform_spinner.dart';
 import 'package:halalstocks/widgets/platform_adaptive/platform_dialog.dart';
@@ -291,13 +293,17 @@ class _CommentsSheetState extends State<CommentsSheet> {
                   children: [
                     _buildHeader(palette),
                     Expanded(
-                      child: _buildBody(
-                        palette,
-                        scrollCtrl,
-                        myId,
-                        amOwner,
-                        amAdmin,
-                      ),
+                      child: Obx(() {
+                        // Subscribe so blocking hides comments at once.
+                        BlockController.to.blockedIds.toList();
+                        return _buildBody(
+                          palette,
+                          scrollCtrl,
+                          myId,
+                          amOwner,
+                          amAdmin,
+                        );
+                      }),
                     ),
                     _buildComposer(palette, auth),
                   ],
@@ -438,18 +444,23 @@ class _CommentsSheetState extends State<CommentsSheet> {
     if (_loadError != null) {
       return _ErrorState(message: _loadError!, palette: palette);
     }
-    if (_comments.isEmpty) {
+    // Comments by blocked authors are hidden (App Store 1.2). Reading
+    // blockedIds here lets the enclosing Obx rebuild on block/unblock.
+    final visible = _comments
+        .where((c) => !BlockController.to.isBlocked(c.authorId))
+        .toList();
+    if (visible.isEmpty) {
       return _EmptyState(palette: palette, accent: widget.accent);
     }
     return ListView.separated(
       controller: outerScroll,
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-      itemCount: _comments.length,
+      itemCount: visible.length,
       // Slightly larger gap between bubbles — 12px reads as breathing
       // room without losing the "conversation feel".
       separatorBuilder: (_, __) => const SizedBox(height: 12),
       itemBuilder: (_, i) {
-        final c = _comments[i];
+        final c = visible[i];
         // Author can edit + delete; owner/admin can only delete
         // (editing someone else's words is a moderation footgun).
         // Anyone signed in who is NOT the author can report.
@@ -468,6 +479,8 @@ class _CommentsSheetState extends State<CommentsSheet> {
           onEdit: () => _edit(c),
           onDelete: () => _delete(c),
           onReport: () => _report(c),
+          onBlock: () => ModerationSheet.confirmBlock(
+              context, c.authorId, c.authorName),
         );
       },
     );
@@ -632,6 +645,7 @@ class _CommentTile extends StatefulWidget {
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final VoidCallback onReport;
+  final VoidCallback onBlock;
 
   const _CommentTile({
     super.key,
@@ -643,6 +657,7 @@ class _CommentTile extends StatefulWidget {
     required this.onEdit,
     required this.onDelete,
     required this.onReport,
+    required this.onBlock,
   });
 
   @override
@@ -816,6 +831,15 @@ class _CommentTileState extends State<_CommentTile>
                                     icon: Icons.flag_outlined,
                                     color: const Color(0xFFE65A6E),
                                     onTap: widget.onReport,
+                                  ),
+                                if (widget.canReport)
+                                  const SizedBox(width: 6),
+                                if (widget.canReport)
+                                  _ActionChip(
+                                    label: 'moderation.blockConfirm'.tr,
+                                    icon: Icons.block,
+                                    color: const Color(0xFFE65A6E),
+                                    onTap: widget.onBlock,
                                   ),
                               ],
                             ),
