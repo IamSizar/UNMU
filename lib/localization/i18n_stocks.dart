@@ -245,7 +245,7 @@ const Map<String, String> stocksEn = {
   'indexes.title': 'Indexes',
   'indexes.category.benchmarks': 'Benchmarks',
   'indexes.category.macro': 'Macro',
-  'indexes.category.health': 'Health',
+  'indexes.category.health': 'Market health',
   'indexes.category.global': 'Global',
 
   // ── Index detail ────────────────────────────────────────────
@@ -553,7 +553,7 @@ const Map<String, String> stocksAr = {
   'indexes.title': 'المؤشرات',
   'indexes.category.benchmarks': 'المعايير',
   'indexes.category.macro': 'الاقتصاد الكلي',
-  'indexes.category.health': 'الصحة',
+  'indexes.category.health': 'صحة السوق',
   'indexes.category.global': 'عالمي',
 
   // ── Index detail ────────────────────────────────────────────
