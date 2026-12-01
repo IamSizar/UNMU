@@ -22,15 +22,27 @@ def bg(i):
     glow=glow.filter(ImageFilter.GaussianBlur(160))
     img=Image.composite(Image.new('RGB',(W,H),TEAL),img,glow.point(lambda v:v//2))
     return img
+ET_BLUE='/Users/zaidaqrawi/Documents/Projects/UNMU/docs/appstore/brand/easytech-logo-blue.png'
+ET_WHITE='/Users/zaidaqrawi/Documents/Projects/UNMU/docs/appstore/brand/easytech-logo-white.png'
+def powered_by(img, y, logo_path, size, color, cx=None):
+    """Draw 'Powered by <Easy Technology logo>' centred at cx (default middle) on row y."""
+    d=ImageDraw.Draw(img); f=ImageFont.truetype(FONT,size)
+    logo=Image.open(logo_path).convert('RGBA'); lh=int(size*1.9)
+    logo=logo.resize((int(logo.width*lh/logo.height),lh),Image.LANCZOS)
+    label='Powered by'; tw=d.textlength(label,font=f); gap=int(size*0.5)
+    total=tw+gap+logo.width; x=(img.width-total)/2 if cx is None else cx-total/2
+    d.text((x,y+(lh-size)/2-size*0.12),label,font=f,fill=color)
+    img.alpha_composite(logo,(int(x+tw+gap),int(y)))
 def rounded(im,r):
     m=Image.new('L',im.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,*im.size),r,fill=255); im.putalpha(m); return im
 def compose(i,key,title,sub):
     img=bg(i).convert('RGBA'); d=ImageDraw.Draw(img)
     ft=ImageFont.truetype(FONT,124); fs=ImageFont.truetype(FONT,54)
-    y=190
+    y=250
     for line in title.split('\n'):
         w=d.textlength(line,font=ft); d.text(((W-w)/2,y),line,font=ft,fill=INK); y+=146
     w=d.textlength(sub,font=fs); d.text(((W-w)/2,y+24),sub,font=fs,fill=MUTED)
+    powered_by(img,95,ET_BLUE,40,MUTED)
     shot=Image.open(R+'raw/'+key+'.png').convert('RGBA')
     sw=int(W*0.80); sh=int(shot.height*sw/shot.width); shot=rounded(shot.resize((sw,sh),Image.LANCZOS),96)
     bez=24; frame=Image.new('RGBA',(sw+2*bez,sh+2*bez),(0,0,0,0))
