@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNMU | Halal stock screener and Islamic investing app</title>
+<meta name="description" content="UNMU screens stocks against three Shariah checks, explains every verdict, grades each one A to F and shows what to purify.">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" type="image/png" href="assets/unmu_icon_ios.png">
+<link rel="apple-touch-icon" href="assets/unmu_icon_ios.png">
+<script>
+  /* language before first paint: ?lang= > saved > browser. Reduced motion flag. */
+  (function () {
+    var d = document.documentElement, l = null;
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') l = q; } catch (e) {}
+    if (!l) { try { var s = localStorage.getItem('unmu.lang'); if (s === 'ar' || s === 'en') l = s; } catch (e) {} }
+    if (!l) l = /^ar\b/i.test(navigator.language || '') ? 'ar' : 'en';
+    d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+    d.classList.add('js');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/medel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kurdfont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<!-- ============================== NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="UNMU"><svg class="wm-static" data-wordmark viewBox="56 176 2068 540" aria-hidden="true"></svg></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#screening" data-i18n="nav.screening">Screening</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#tools" data-i18n="nav.tools">Tools</a>
+      <a href="#market" data-i18n="nav.market">Market</a>
+      <a href="#premium" data-i18n="nav.premium">Premium</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-end">
+      <button class="lang" id="langBtn" type="button" data-i18n-aria="nav.lang" aria-label="Switch language">
+        <span class="lang-opt" data-l="en">EN</span><span class="lang-opt ar" data-l="ar">ع</span><i class="lang-knob" aria-hidden="true"></i>
+      </button>
+      <a class="btn btn-ink btn-sm nav-cta" href="#download" data-i18n="nav.cta">Get the app</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet"><span></span><span></span><b class="sr" data-i18n="nav.menu">Menu</b></button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="#screening" data-i18n="nav.screening">Screening</a>
+    <a href="#features" data-i18n="nav.features">Features</a>
+    <a href="#tools" data-i18n="nav.tools">Tools</a>
+    <a href="#market" data-i18n="nav.market">Market</a>
+    <a href="#premium" data-i18n="nav.premium">Premium</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a class="btn btn-ink" href="#download" data-i18n="nav.cta">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================== HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <svg class="hero-word" id="heroWord" viewBox="56 176 2068 540" role="img" aria-label="UNMU أنمو"></svg>
+      <p class="hero-meaning h-in" data-i18n="hero.meaning">أنمو means “I grow”</p>
+      <h1 class="h-in" data-i18n-html="hero.title">Invest with a <em>clear conscience.</em></h1>
+      <p class="lead h-in" data-i18n="hero.sub"></p>
+      <div class="cta-row h-in">
+        <a class="btn btn-ink" href="#download"><span data-i18n="hero.cta">Download the app</span><svg class="i-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+        <a class="btn btn-line" href="#screening" data-i18n="hero.cta2">How screening works</a>
+      </div>
+      <ul class="trust h-in">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span data-i18n="hero.t1"></span></li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span data-i18n="hero.t2"></span></li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span data-i18n="hero.t3"></span></li>
+      </ul>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <div class="tilt" id="heroTilt">
+        <div class="phone phone-hero" role="img" data-i18n-aria="hero.phoneAlt"><div class="screen" id="phHero" aria-hidden="true"></div></div>
+        <div class="notif" id="heroNotif" aria-live="off"></div>
+        <div class="float-card" id="heroFloat"></div>
+      </div>
+      <p class="demo-tag" data-i18n="hero.demo">Illustrative company and figures</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROOF STRIP -->
+<section class="proof" aria-label="Coverage">
+  <div class="wrap proof-in">
+    <div class="stats">
+      <div class="stat" data-rv><b class="num" data-count="18000" data-suffix="+">18,000+</b><span data-i18n="proof.s1"></span></div>
+      <div class="stat" data-rv><b class="num" data-count="6">6</b><span data-i18n="proof.s2"></span></div>
+      <div class="stat" data-rv><b class="num" data-count="3">3</b><span data-i18n="proof.s3"></span></div>
+      <div class="stat" data-rv><b class="num">A–F</b><span data-i18n="proof.s4"></span></div>
+    </div>
+    <div class="regions" data-rv><span class="rg-label" data-i18n="proof.label">Coverage</span><div class="rg-list" id="regionList"></div></div>
+  </div>
+</section>
+
+<!-- ============================== SCREENING -->
+<section class="sec screening" id="screening">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-rv data-i18n="screen.eyebrow"></p>
+      <h2 data-rv data-i18n-html="screen.title"></h2>
+      <p class="sec-sub" data-rv data-i18n="screen.sub"></p>
+    </header>
+    <div class="scr-grid">
+      <ol class="rules">
+        <li class="rule" data-rv data-rule="0">
+          <div class="rule-n">01</div>
+          <div class="rule-b">
+            <h3 data-i18n="screen.r1t"></h3>
+            <p data-i18n="screen.r1b"></p>
+            <dl class="thr">
+              <div class="t-ok"><dt data-i18n="screen.r1b2"></dt><dd data-i18n="screen.r1bv"></dd></div>
+              <div class="t-bad"><dt data-i18n="screen.r1a"></dt><dd data-i18n="screen.r1av"></dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="rule" data-rv data-rule="1">
+          <div class="rule-n">02</div>
+          <div class="rule-b">
+            <h3 data-i18n="screen.r2t"></h3>
+            <p data-i18n="screen.r2b"></p>
+            <div class="formula"><span data-i18n="ph.debtRatio"></span> = <i data-i18n="screen.fTop"></i> ÷ <i data-i18n="screen.fBot"></i></div>
+            <dl class="thr">
+              <div class="t-ok"><dt data-i18n="screen.r2a"></dt><dd data-i18n="screen.r2av"></dd></div>
+              <div class="t-mid"><dt data-i18n="screen.r2b2"></dt><dd data-i18n="screen.r2bv"></dd></div>
+              <div class="t-bad"><dt data-i18n="screen.r2c"></dt><dd data-i18n="screen.r2cv"></dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="rule" data-rv data-rule="2">
+          <div class="rule-n">03</div>
+          <div class="rule-b">
+            <h3 data-i18n="screen.r3t"></h3>
+            <p data-i18n="screen.r3b"></p>
+            <dl class="thr">
+              <div class="t-ok"><dt data-i18n="screen.r3a"></dt><dd data-i18n="screen.r3av"></dd></div>
+              <div class="t-mid"><dt data-i18n="screen.r3b2"></dt><dd data-i18n="screen.r3bv"></dd></div>
+              <div class="t-bad"><dt data-i18n="screen.r3c"></dt><dd data-i18n="screen.r3cv"></dd></div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+      <div class="scr-demo">
+        <div class="demo-sticky">
+          <div class="check-card" id="checkCard" data-rv></div>
+          <div class="samples" data-rv>
+            <span data-i18n="screen.try"></span>
+            <div class="seg" id="sampleSeg" role="group"></div>
+          </div>
+          <div class="ladder" data-rv>
+            <p class="ladder-h" data-i18n="screen.ladder"></p>
+            <div class="ladder-row" id="ladder"></div>
+          </div>
+          <p class="fine" data-rv data-i18n="screen.note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FEATURES BENTO -->
+<section class="sec features" id="features">
+  <div class="wrap">
+    <header class="sec-head split">
+      <div>
+        <p class="eyebrow" data-rv data-i18n="feat.eyebrow"></p>
+        <h2 data-rv data-i18n-html="feat.title"></h2>
+      </div>
+      <p class="sec-sub" data-rv data-i18n="feat.sub"></p>
+    </header>
+    <div class="bento">
+      <article class="tile t-disc" data-rv>
+        <div class="tile-t"><h3 data-i18n="feat.discT"></h3><p data-i18n="feat.discB"></p></div>
+        <div class="mini mini-disc" id="miniDisc" aria-hidden="true"></div>
+      </article>
+      <article class="tile t-alert" data-rv>
+        <div class="tile-t"><h3 data-i18n="feat.alertT"></h3><p data-i18n="feat.alertB"></p></div>
+        <div class="mini mini-alert" id="miniAlert" aria-hidden="true"></div>
+      </article>
+      <article class="tile t-watch" data-rv>
+        <div class="tile-t"><h3 data-i18n="feat.watchT"></h3><p data-i18n="feat.watchB"></p></div>
+        <div class="mini mini-watch" id="miniWatch" aria-hidden="true"></div>
+      </article>
+      <article class="tile t-pur" data-rv>
+        <div class="tile-t"><h3 data-i18n="feat.purT"></h3><p data-i18n="feat.purB"></p></div>
+        <div class="mini mini-pur" id="miniPur" aria-hidden="true"></div>
+      </article>
+      <article class="tile t-fng" data-rv>
+        <div class="tile-t"><h3 data-i18n="feat.fngT"></h3><p data-i18n="feat.fngB"></p></div>
+        <div class="mini mini-fng" id="miniFng" aria-hidden="true"></div>
+      </article>
+      <article class="tile t-exp" data-rv>
+        <div class="tile-t"><h3 data-i18n="feat.expT"></h3><p data-i18n="feat.expB"></p></div>
+        <div class="mini mini-exp" id="miniExp" aria-hidden="true"></div>
+      </article>
+      <article class="tile t-lang" data-rv>
+        <div class="tile-t"><h3 data-i18n="feat.langT"></h3><p data-i18n="feat.langB"></p></div>
+        <div class="mini mini-lang" id="miniLang" aria-hidden="true"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TOOLS -->
+<section class="sec tools" id="tools">
+  <div class="wrap">
+    <header class="sec-head split">
+      <div>
+        <p class="eyebrow" data-rv data-i18n="tools.eyebrow"></p>
+        <h2 data-rv data-i18n-html="tools.title"></h2>
+      </div>
+      <p class="sec-sub" data-rv data-i18n="tools.sub"></p>
+    </header>
+    <div class="tools-grid">
+      <article class="card calc" id="zakat" data-rv>
+        <header class="calc-h"><div><span class="try" data-i18n="tools.tryIt"></span><h3 data-i18n="tools.zTitle"></h3><p data-i18n="tools.zSub"></p></div><span class="pill pill-teal">2.5%</span></header>
+        <div class="z-body">
+          <div class="fields" id="zFields"></div>
+          <div class="z-out">
+            <div class="z-row"><span data-i18n="tools.total"></span><b id="zTotal" dir="ltr">$0</b></div>
+            <div class="z-row"><span data-i18n="tools.rate"></span><b dir="ltr">2.5%</b></div>
+            <div class="z-due"><span data-i18n="tools.due"></span><b id="zDue" dir="ltr">$0</b></div>
+            <div class="z-bar" aria-hidden="true"><i id="zBar"></i></div>
+            <p class="fine" data-i18n="tools.nisab"></p>
+          </div>
+        </div>
+      </article>
+      <article class="card calc" id="dca" data-rv>
+        <header class="calc-h"><div><span class="try" data-i18n="tools.tryIt"></span><h3 data-i18n="tools.dTitle"></h3><p data-i18n="tools.dSub"></p></div><span class="pill pill-est" data-i18n="tools.estimate"></span></header>
+        <div class="d-body">
+          <div class="d-controls" id="dFields"></div>
+          <div class="d-res">
+            <div class="d-main"><span id="dLabel"></span><b id="dValue" dir="ltr">$0</b></div>
+            <div class="d-sub"><div><span data-i18n="tools.invested"></span><b id="dInv" dir="ltr">$0</b></div><div><span data-i18n="tools.gain"></span><b id="dGain" class="up" dir="ltr">$0</b></div></div>
+          </div>
+          <div class="chart" id="dChart" dir="ltr"></div>
+          <div class="legend"><span class="lg-v" data-i18n="tools.legendV"></span><span class="lg-i" data-i18n="tools.legendI"></span></div>
+          <p class="fine" data-i18n="tools.disclaimer"></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MARKET (dark) -->
+<section class="sec market dark" id="market">
+  <div class="wrap">
+    <header class="sec-head split">
+      <div>
+        <p class="eyebrow" data-rv data-i18n="market.eyebrow"></p>
+        <h2 data-rv data-i18n-html="market.title"></h2>
+      </div>
+      <p class="sec-sub" data-rv data-i18n="market.sub"></p>
+    </header>
+    <div class="mk-grid">
+      <article class="dcard fng" data-rv id="fngCard"></article>
+      <div class="idx-grid" id="idxGrid"></div>
+    </div>
+    <p class="fine on-dark" data-rv data-i18n="market.note"></p>
+  </div>
+</section>
+
+<!-- ============================== EXPERTS (feature showcase, no app controls) -->
+<section class="sec experts" id="experts">
+  <div class="wrap exp-feature">
+    <div class="exp-visual" data-rv aria-hidden="true">
+      <div class="phone phone-feed"><div class="screen" id="phFeed"></div></div>
+      <div class="exp-badge"><svg viewBox="0 0 16 16"><path fill="#00B7B7" d="m8 1 1.8 1.3 2.2-.1.7 2.1 1.8 1.3-.7 2.1.7 2.1-1.8 1.3-.7 2.1-2.2-.1L8 15l-1.8-1.3-2.2.1-.7-2.1-1.8-1.3.7-2.1-.7-2.1 1.8-1.3.7-2.1 2.2.1z"/><path d="m5.3 8.2 1.8 1.8 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="experts.verified"></span></div>
+    </div>
+    <div class="exp-copy">
+      <p class="eyebrow" data-rv data-i18n="experts.eyebrow"></p>
+      <h2 data-rv data-i18n-html="experts.title"></h2>
+      <p class="sec-sub" data-rv data-i18n="experts.sub"></p>
+      <ul class="points" id="expPoints" data-rv></ul>
+      <div class="exp-cta" data-rv><a class="btn btn-ink" href="#download"><span data-i18n="experts.cta"></span><svg class="i-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a><p class="fine" data-i18n="experts.note"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PREMIUM -->
+<section class="sec premium" id="premium">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="eyebrow gold" data-rv data-i18n="premium.eyebrow"></p>
+      <h2 data-rv data-i18n-html="premium.title"></h2>
+      <p class="sec-sub" data-rv data-i18n="premium.sub"></p>
+    </header>
+    <div class="plans" data-rv id="plans"></div>
+    <div class="pl-foot" data-rv><a class="btn btn-ink" href="#download"><span data-i18n="premium.cta"></span><svg class="i-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a><p class="fine" data-i18n="premium.promo"></p></div>
+  </div>
+</section>
+
+<!-- ============================== FAQ -->
+<section class="sec faq" id="faq">
+  <div class="wrap faq-in">
+    <header class="sec-head">
+      <p class="eyebrow" data-rv data-i18n="faq.eyebrow"></p>
+      <h2 data-rv data-i18n-html="faq.title"></h2>
+      <div class="method" data-rv><p class="method-h" data-i18n="faq.mTitle"></p><dl id="methodList"></dl><p class="fine" data-i18n="faq.mNote"></p></div>
+    </header>
+    <div class="acc" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============================== DOWNLOAD -->
+<section class="sec download" id="download">
+  <div class="wrap">
+    <div class="dl-card" data-rv>
+      <div class="dl-copy">
+        <p class="eyebrow" data-i18n="dl.eyebrow"></p>
+        <h2 data-i18n-html="dl.title"></h2>
+        <p class="sec-sub" data-i18n="dl.sub"></p>
+        <div class="badges">
+          <!-- TODO(store links): replace href="#" with the App Store URL (iOS bundle com.easytech.stocksanalyzer) -->
+          <a class="badge" href="#" data-store="ios">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.64c-.03-2.58 2.1-3.82 2.2-3.88-1.2-1.75-3.07-1.99-3.73-2.02-1.59-.16-3.1.94-3.9.94-.81 0-2.05-.92-3.37-.89-1.73.03-3.33 1.01-4.22 2.56-1.8 3.12-.46 7.74 1.29 10.27.86 1.24 1.88 2.63 3.21 2.58 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.36.8 1.39-.02 2.27-1.26 3.12-2.5.98-1.43 1.39-2.83 1.41-2.9-.03-.01-2.7-1.04-2.71-4.13zM13.8 5.06c.71-.86 1.19-2.06 1.06-3.26-1.02.04-2.26.68-3 1.54-.66.76-1.24 1.98-1.08 3.15 1.14.09 2.3-.58 3.02-1.43z"/></svg>
+            <span><small data-i18n="dl.ios1"></small><b data-i18n="dl.ios2">App Store</b></span>
+          </a>
+          <!-- TODO(store links): replace href="#" with the Google Play URL (package com.easytech.stocks) -->
+          <a class="badge" href="#" data-store="android">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FFCE00" d="m17.2 8.6 3.4 1.9c1 .6 1 2.4 0 3L17.2 15.4 13.8 12z"/><path fill="#FF3A44" d="M13.8 12 3.6 22.2c.4.2.9.2 1.4-.1l12.2-6.7z"/><path fill="#00F076" d="M3.6 1.8c.4-.2.9-.2 1.4.1l12.2 6.7L13.8 12z"/></svg>
+            <span><small data-i18n="dl.gp1"></small><b data-i18n="dl.gp2">Google Play</b></span>
+          </a>
+        </div>
+      </div>
+      <div class="dl-visual" aria-hidden="true">
+        <div class="phone phone-dl"><div class="screen" id="phWatch"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================== FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="wm-static" data-wordmark data-invert viewBox="56 176 2068 540" aria-label="UNMU أنمو" role="img"></svg>
+        <p data-i18n="foot.tag"></p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h4 data-i18n="foot.product"></h4>
+          <a href="#screening" data-i18n="nav.screening"></a><a href="#features" data-i18n="nav.features"></a><a href="#tools" data-i18n="nav.tools"></a><a href="#premium" data-i18n="nav.premium"></a></div>
+        <div><h4 data-i18n="foot.legal"></h4>
+          <!-- TODO(links): privacy / terms / contact URLs -->
+          <a href="#" data-i18n="foot.privacy"></a><a href="#" data-i18n="foot.terms"></a><a href="#" data-i18n="foot.contact"></a></div>
+      </nav>
+    </div>
+    <p class="disclaimer" data-i18n="foot.disclaimer"></p>
+    <div class="foot-bot"><span data-i18n="foot.rights"></span><a href="#top" data-i18n="foot.top"></a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="js/wordmark-data.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

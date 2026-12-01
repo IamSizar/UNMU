@@ -1,0 +1,7 @@
+_app-source/
+_v1-rejected/
+_build/
+node_modules/
+.DS_Store
+_deploy/
+shots/
