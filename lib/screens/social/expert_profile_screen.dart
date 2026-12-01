@@ -278,7 +278,7 @@ class _ExpertProfileScreenState extends State<ExpertProfileScreen>
               // Hidden when the user is viewing their own profile (you
               // can't report yourself; the backend would 400 anyway).
               if (Get.find<AuthController>().user?.expertId != widget.expert.id)
-                Obx(() => PopupMenuButton<String>(
+                PopupMenuButton<String>(
                   icon: Icon(
                     Icons.more_vert_rounded,
                     color: palette.textPrimary,
@@ -336,7 +336,7 @@ class _ExpertProfileScreenState extends State<ExpertProfileScreen>
                         ),
                       ),
                   ],
-                )),
+                ),
             ],
           ),
           SliverToBoxAdapter(

@@ -1722,10 +1722,15 @@ class _CommunityPostsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Rebuild when the block list changes; hide blocked authors' posts.
-    return Obx(() => _buildList(
-          context,
-          posts.where((p) => !BlockController.to.isBlocked(p.authorId)).toList(),
-        ));
+    return Obx(() {
+      // Read the block set first so Obx always has an observable, even
+      // when [posts] is empty (GetX throws otherwise).
+      final blocked = BlockController.to.blockedIds.toSet();
+      return _buildList(
+        context,
+        posts.where((p) => !blocked.contains(p.authorId)).toList(),
+      );
+    });
   }
 
   Widget _buildList(BuildContext context, List<CommunityPost> posts) {
