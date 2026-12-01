@@ -1,0 +1,11 @@
+# UNMU website: static files served by Caddy on Railway's port 8080.
+:8080 {
+	root * /srv
+	encode zstd gzip
+	# Apple fetches this without an extension and needs JSON.
+	@aasa path /.well-known/apple-app-site-association
+	header @aasa Content-Type application/json
+	# /privacy, /terms and /support resolve to their .html files.
+	try_files {path} {path}.html
+	file_server
+}
